@@ -35,7 +35,7 @@ export class MailService implements OnModuleInit {
    */
   private async createTransporter(): Promise<void> {
     const host = this.configService.get<string>('MAIL_HOST');
-    const port = this.configService.get<number>('MAIL_PORT');
+    const port = Number(this.configService.get<string>('MAIL_PORT')) || 587;
     const user = this.configService.get<string>('MAIL_USER');
     const pass = this.configService.get<string>('MAIL_PASSWORD');
     const isDev = this.configService.get<string>('NODE_ENV') !== 'production';
@@ -43,7 +43,7 @@ export class MailService implements OnModuleInit {
     if (host && user && pass) {
       this.transporter = nodemailer.createTransport({
         host,
-        port: port || 587,
+        port,
         secure: port === 465, // true para 465, false para outras portas
         auth: {
           user,
