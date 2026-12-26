@@ -26,7 +26,7 @@ export class FilesController {
   constructor(private readonly filesService: FilesService) {}
 
   @Post('upload')
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }))
   async upload(
     @CurrentUser() user: UserPayload,
     @UploadedFile() file: Express.Multer.File,
@@ -55,10 +55,8 @@ export class FilesController {
   ): Promise<StreamableFile> {
     const { buffer, file } = await this.filesService.download(id, user.sub);
 
-    res.set({
-      'Content-Type': file.mimeType,
-      'Content-Disposition': `attachment; filename="${file.originalName}"`,
-    });
+    res.attachment(file.originalName);
+    res.set('Content-Type', file.mimeType);
 
     return new StreamableFile(buffer);
   }
