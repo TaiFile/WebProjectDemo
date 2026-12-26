@@ -1,11 +1,15 @@
 import { Controller, Get, Post, Body, Param, UseGuards, Query, Res } from '@nestjs/common';
 import { Response } from 'express';
 import { PaymentsService } from './payments.service';
-import { CreatePreferenceDto } from './dtos/create-preference.dto';
+import { CreatePreferenceDto, CreatePreferenceSchema } from './dtos/create-preference.dto';
 import { PaymentResponseDto } from './dtos/payment-response.dto';
 import { CurrentUser } from '@common/decorators/current-user.decorator';
 import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
+import { ZodValidationPipe } from '@common/pipes/zod-validation.pipe';
 import { UserPayload } from '@features/auth/strategies/jwt.strategy';
+
+const escapeHtml = (value: unknown) =>
+  String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
 @Controller('payments')
 export class PaymentsController {
@@ -15,7 +19,7 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard)
   async createPreference(
     @CurrentUser() user: UserPayload,
-    @Body() createPreferenceDto: CreatePreferenceDto,
+    @Body(new ZodValidationPipe(CreatePreferenceSchema)) createPreferenceDto: CreatePreferenceDto,
   ) {
     return this.paymentsService.createPreference(user.sub, createPreferenceDto);
   }
@@ -64,10 +68,10 @@ export class PaymentsController {
           <h1>Pagamento Aprovado!</h1>
           <p>Seu pagamento foi processado com sucesso.</p>
           <div class="info">
-            <div class="info-item"><span class="label">ID do Pagamento:</span> <span class="value">${paymentId || 'N/A'}</span></div>
-            <div class="info-item"><span class="label">Status:</span> <span class="value">${status || collectionStatus || 'approved'}</span></div>
-            <div class="info-item"><span class="label">Tipo:</span> <span class="value">${paymentType || 'N/A'}</span></div>
-            <div class="info-item"><span class="label">Referência:</span> <span class="value">${externalReference || 'N/A'}</span></div>
+            <div class="info-item"><span class="label">ID do Pagamento:</span> <span class="value">${escapeHtml(paymentId || 'N/A')}</span></div>
+            <div class="info-item"><span class="label">Status:</span> <span class="value">${escapeHtml(status || collectionStatus || 'approved')}</span></div>
+            <div class="info-item"><span class="label">Tipo:</span> <span class="value">${escapeHtml(paymentType || 'N/A')}</span></div>
+            <div class="info-item"><span class="label">Referência:</span> <span class="value">${escapeHtml(externalReference || 'N/A')}</span></div>
           </div>
           <p style="margin-top: 20px; font-size: 14px; color: #999;">Você pode fechar esta janela.</p>
         </div>
@@ -111,9 +115,9 @@ export class PaymentsController {
           <h1>Pagamento Recusado</h1>
           <p>Infelizmente, não foi possível processar seu pagamento.</p>
           <div class="info">
-            <div class="info-item"><span class="label">ID do Pagamento:</span> <span class="value">${paymentId || 'N/A'}</span></div>
-            <div class="info-item"><span class="label">Status:</span> <span class="value">${status || collectionStatus || 'rejected'}</span></div>
-            <div class="info-item"><span class="label">Referência:</span> <span class="value">${externalReference || 'N/A'}</span></div>
+            <div class="info-item"><span class="label">ID do Pagamento:</span> <span class="value">${escapeHtml(paymentId || 'N/A')}</span></div>
+            <div class="info-item"><span class="label">Status:</span> <span class="value">${escapeHtml(status || collectionStatus || 'rejected')}</span></div>
+            <div class="info-item"><span class="label">Referência:</span> <span class="value">${escapeHtml(externalReference || 'N/A')}</span></div>
           </div>
           <p style="margin-top: 20px; font-size: 14px;">Por favor, verifique seus dados e tente novamente.</p>
         </div>
@@ -157,9 +161,9 @@ export class PaymentsController {
           <h1>Pagamento Pendente</h1>
           <p>Seu pagamento está sendo processado.</p>
           <div class="info">
-            <div class="info-item"><span class="label">ID do Pagamento:</span> <span class="value">${paymentId || 'N/A'}</span></div>
-            <div class="info-item"><span class="label">Status:</span> <span class="value">${status || collectionStatus || 'pending'}</span></div>
-            <div class="info-item"><span class="label">Referência:</span> <span class="value">${externalReference || 'N/A'}</span></div>
+            <div class="info-item"><span class="label">ID do Pagamento:</span> <span class="value">${escapeHtml(paymentId || 'N/A')}</span></div>
+            <div class="info-item"><span class="label">Status:</span> <span class="value">${escapeHtml(status || collectionStatus || 'pending')}</span></div>
+            <div class="info-item"><span class="label">Referência:</span> <span class="value">${escapeHtml(externalReference || 'N/A')}</span></div>
           </div>
           <p style="margin-top: 20px; font-size: 14px;">Você receberá uma notificação quando o pagamento for confirmado.</p>
         </div>

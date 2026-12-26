@@ -49,6 +49,12 @@ export class PaymentsService {
       return;
     }
 
+    // Prisma ignora filtro undefined e devolveria um pagamento qualquer
+    if (!processedData.externalReference) {
+      this.logger.warn(`Payment without external reference: ${processedData.paymentId}`);
+      return;
+    }
+
     const payment = await this.prisma.payment.findFirst({
       where: {
         externalReference: processedData.externalReference,
