@@ -235,12 +235,16 @@ As migrações são gerenciadas pelo Flyway:
 ```
 src/main/resources/db/migration/
 ├── V1__Initial_Schema.sql
+├── V2__Relax_Legacy_Columns.sql
+└── V3__Align_Schema_With_Entities.sql
 ```
 
 Para criar nova migração:
 ```bash
-# Crie arquivo: V2__Sua_Descricao.sql
+# Crie arquivo: V4__Sua_Descricao.sql
 ```
+
+O Hibernate só valida o schema (`ddl-auto: validate`): toda mudança em entidade precisa de uma migração, senão a aplicação não sobe.
 
 ---
 

@@ -8,7 +8,6 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-// shortcut: ddl-auto=update esconde divergências entre entidades e migrations, usar "validate" quando as migrations forem corrigidas
 @SpringBootTest
 @Testcontainers
 class ApplicationTests {
