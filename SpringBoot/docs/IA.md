@@ -50,5 +50,5 @@ Quando criar: veja o [guia de testes](../../docs/TESTES.md).
 ## Cuidados
 
 - O prefixo `/api` vem do `context-path`. Não o repita em `@RequestMapping` nem no `SecurityConfig`.
-- Mudança de banco exige uma nova migração `V<n>__Descricao.sql` em `db/migration`. Não edite as existentes. O `ddl-auto: update` pode esconder a falta dela em desenvolvimento.
+- Mudança de banco exige uma nova migração `V<n>__Descricao.sql` em `db/migration`. Não edite as existentes. O `ddl-auto: validate` impede a aplicação de subir se faltar coluna ou o tipo divergir, mas não confere `unique` nem `NOT NULL`.
 - Produtos usam soft delete pelo campo `active`: busque com `findByIdAndActiveTrue`.
