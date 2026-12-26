@@ -48,7 +48,6 @@ public class Payment {
 
     private String title;
 
-    @Column(nullable = false)
     private String description;
 
     private Integer quantity;
