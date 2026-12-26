@@ -28,14 +28,14 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    @Operation(summary = "Registrar novo usuÃƒÂ¡rio")
+    @Operation(summary = "Registrar novo usuário")
     public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest request) {
         RegisterResponse response = authService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/confirm-email")
-    @Operation(summary = "Confirmar email do usuÃƒÂ¡rio")
+    @Operation(summary = "Confirmar email do usuário")
     public ResponseEntity<MessageResponse> confirmEmail(@RequestParam String token) {
         MessageResponse response = authService.confirmEmail(token);
         return ResponseEntity.ok(response);

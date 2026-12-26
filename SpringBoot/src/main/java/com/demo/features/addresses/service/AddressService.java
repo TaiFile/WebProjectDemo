@@ -34,7 +34,7 @@ public class AddressService {
     @Transactional
     public AddressResponse create(String userId, CreateAddressRequest request) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("UsuÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¿Ãƒâ€šÃ‚Â½rio nÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¿Ãƒâ€šÃ‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         String fullAddress = buildFullAddress(request);
         GeocodingResult geocoding = googleMapsService.geocode(fullAddress);
@@ -84,7 +84,7 @@ public class AddressService {
 
     public AddressResponse getById(String id, String userId) {
         Address address = addressRepository.findByIdAndUserId(id, userId)
-                .orElseThrow(() -> new ResourceNotFoundException("EndereÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¿Ãƒâ€šÃ‚Â½o nÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¿Ãƒâ€šÃ‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Endereço não encontrado"));
 
         return mapToResponse(address);
     }
@@ -92,7 +92,7 @@ public class AddressService {
     @Transactional
     public AddressResponse update(String id, String userId, UpdateAddressRequest request) {
         Address address = addressRepository.findByIdAndUserId(id, userId)
-                .orElseThrow(() -> new ResourceNotFoundException("EndereÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¿Ãƒâ€šÃ‚Â½o nÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¿Ãƒâ€šÃ‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Endereço não encontrado"));
 
         boolean addressChanged = false;
 
@@ -165,7 +165,7 @@ public class AddressService {
     @Transactional
     public void delete(String id, String userId) {
         Address address = addressRepository.findByIdAndUserId(id, userId)
-                .orElseThrow(() -> new ResourceNotFoundException("EndereÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¿Ãƒâ€šÃ‚Â½o nÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¿Ãƒâ€šÃ‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Endereço não encontrado"));
 
         addressRepository.delete(address);
 
@@ -229,10 +229,10 @@ public class AddressService {
                 address.getCountry() != null ? address.getCountry() : "Brasil",
                 address.getLatitude() != null ? BigDecimal.valueOf(address.getLatitude()) : null,
                 address.getLongitude() != null ? BigDecimal.valueOf(address.getLongitude()) : null,
-                null, // placeId nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o existe no domain
-                null, // formattedAddress nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o existe no domain
+                address.getPlaceId(),
+                address.getFormattedAddress(),
                 address.getIsDefault(),
-                null, // label nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o existe no domain
+                address.getLabel(),
                 address.getUser().getId(),
                 address.getCreatedAt(),
                 address.getUpdatedAt()
