@@ -1,0 +1,38 @@
+# Guia para agentes de IA
+
+Complementa as [regras gerais](./REGRAS_GERAIS.md), que também valem para a IA.
+
+## Antes de alterar
+
+- Leia o guia do projeto e uma feature parecida. `products` é a referência mais simples nos dois projetos.
+- Procure o que já existe antes de criar helper, serviço ou exceção.
+- Confie no código, não na documentação, quando os dois divergirem, e avise sobre a divergência.
+- Pergunte quando a dúvida mudar o resultado. Nos demais casos, siga o padrão existente e diga o que assumiu.
+
+## Ao alterar
+
+- Faça a menor mudança que resolve o pedido por completo. Não refatore nem reformate código fora do escopo.
+- Encontrou outro problema? Relate, sem corrigir junto.
+- Corrija a causa, não o sintoma. Não desative teste, lint ou validação para fazer algo passar.
+- Mudou comportamento, rota ou variável de ambiente? Atualize a documentação no mesmo PR.
+
+## Peça autorização antes de
+
+- Adicionar ou atualizar dependências.
+- Apagar dados, resetar o banco ou editar uma migração já aplicada.
+- Mudar autenticação, autorização ou o fluxo de pagamentos além do que foi pedido.
+- Fazer merge, force push ou reescrever histórico.
+
+## Nunca
+
+- Ler, exibir ou versionar segredos do `.env`. Para saber quais variáveis existem, use o `.env.example`.
+- Usar credenciais de produção. MercadoPago, só com token de teste.
+- Inventar endpoint, campo ou resultado de teste.
+- Colocar a IA como autora ou coautora em commits e PRs.
+
+## Antes de concluir
+
+- Rode as verificações listadas no guia do projeto.
+- Informe o que foi verificado, o que falhou e o que não pôde ser executado.
+- Revise o diff e remova código morto, logs de depuração e arquivos temporários.
+- Confira a [paridade entre as APIs](./REGRAS_GERAIS.md#paridade-entre-as-apis).
