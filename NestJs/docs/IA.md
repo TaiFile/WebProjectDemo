@@ -43,3 +43,4 @@ features/<nome>/
 - O prefixo `/api` não se aplica a `/webhooks/mercadopago`.
 - O TypeScript não está em modo estrito: o build não acusa `null` nem `any` implícito.
 - As migrações do Prisma estão no `.gitignore`. Mudou o `schema.prisma`? Avise no PR que é preciso rodar `npm run prisma:migrate`.
+- `npm ci` pode reescrever o `yarn.lock`. Não inclua essa mudança no commit se você não alterou dependências.
