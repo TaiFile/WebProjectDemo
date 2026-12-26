@@ -61,16 +61,17 @@ public class ProductController {
     @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<ProductResponse> update(
             @PathVariable String id,
+            Authentication auth,
             @Valid @RequestBody UpdateProductRequest request
     ) {
-        ProductResponse response = productService.update(id, request);
+        ProductResponse response = productService.update(id, auth, request);
         return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/{id}")
     @SecurityRequirement(name = "bearerAuth")
-    public ResponseEntity<Void> delete(@PathVariable String id) {
-        productService.delete(id);
+    public ResponseEntity<Void> delete(@PathVariable String id, Authentication auth) {
+        productService.delete(id, auth);
         return ResponseEntity.noContent().build();
     }
 }
