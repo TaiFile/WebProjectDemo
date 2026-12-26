@@ -18,7 +18,7 @@
 ✅ Atualizado `application.yml` (config RSA)
 ✅ Atualizado `.gitignore` (certs/)
 ✅ Criado documentação completa (`MIGRATION_SECURITY.md`)
-✅ Criado exemplos práticos (`ProductControllerExample.java`)
+✅ Criado exemplos práticos (`ProductControllerExample.java.txt`)
 
 ---
 
@@ -166,7 +166,7 @@ public ResponseEntity<Void> delete(@PathVariable String id, Authentication auth)
 
 ## 🎓 EXEMPLOS PRÁTICOS DE @PreAuthorize
 
-Consulte o arquivo: `ProductControllerExample.java` (10 exemplos!)
+Consulte o arquivo: `ProductControllerExample.java.txt` (10 exemplos!)
 
 ### Mais Comuns:
 
@@ -202,8 +202,8 @@ Consulte o arquivo: `ProductControllerExample.java` (10 exemplos!)
 
 Leia os arquivos criados:
 - `MIGRATION_SECURITY.md` - Guia completo de migração
-- `ProductControllerExample.java` - 10 exemplos de @PreAuthorize
-- `AUTHSERVICE_EXAMPLE.java` - Como atualizar o AuthService
+- `ProductControllerExample.java.txt` - 10 exemplos de @PreAuthorize
+- `AUTHSERVICE_EXAMPLE.java.txt` - Como atualizar o AuthService
 
 ---
 
