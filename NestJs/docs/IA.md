@@ -10,11 +10,12 @@ Rode dentro de `NestJs/`:
 npm ci
 npx prisma generate
 npm run format:check
+npx eslint "src/**/*.ts"
 npm run build
 npm test -- --passWithNoTests
 ```
 
-`npm run lint` usa `--fix` e altera arquivos: confira o diff depois de rodar.
+São os mesmos passos do CI. Evite `npm run lint` para verificar: ele usa `--fix` e altera arquivos.
 
 ## Estrutura de uma feature
 

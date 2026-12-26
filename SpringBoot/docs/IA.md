@@ -4,7 +4,7 @@ Leia antes o [guia geral de IA](../../docs/IA.md) e as [regras gerais](../../doc
 
 ## Verificação
 
-Rode dentro de `SpringBoot/`, com Java 21:
+Rode dentro de `SpringBoot/`, com Java 21 e Docker em execução (os testes de integração usam Testcontainers):
 
 ```bash
 mvn clean verify
@@ -12,7 +12,7 @@ mvn clean verify
 
 O Maven Wrapper (`./mvnw`) citado nos READMEs não está versionado: use o `mvn` instalado.
 
-Para subir a aplicação são necessárias as chaves RSA do JWT, geradas com `generate-keys.sh`. Elas não são versionadas.
+A aplicação e os testes precisam das chaves RSA do JWT, que não são versionadas. Se `src/main/resources/certs/` não existir, rode `bash generate-keys.sh`. O script sobrescreve chaves existentes.
 
 ## Estrutura de uma feature
 

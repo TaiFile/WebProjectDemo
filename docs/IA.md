@@ -2,6 +2,22 @@
 
 Complementa as [regras gerais](./REGRAS_GERAIS.md), que também valem para a IA.
 
+## Primeiro passo: a branch
+
+Antes de editar qualquer arquivo:
+
+1. Rode `git branch --show-current` e `git status`.
+2. Se for um trabalho novo, crie a branch, mesmo que você já esteja em outra que não a `main`:
+
+   ```bash
+   git fetch origin
+   git switch --no-track -c tipo/descricao-curta origin/main
+   ```
+
+3. Se houver mudanças não commitadas que não são suas, pare e pergunte o que fazer com elas.
+
+Confira a branch de novo antes de cada commit e push. Se estiver na `main`, não prossiga. Nomes de branch, commits e PRs seguem o [Conventional Commits](./REGRAS_GERAIS.md#conventional-commits).
+
 ## Antes de alterar
 
 - Leia o guia do projeto e uma feature parecida. `products` é a referência mais simples nos dois projetos.
@@ -11,6 +27,7 @@ Complementa as [regras gerais](./REGRAS_GERAIS.md), que também valem para a IA.
 
 ## Ao alterar
 
+- Siga sempre os [princípios de segurança](./REGRAS_GERAIS.md#segurança) e as [boas práticas de programação](./REGRAS_GERAIS.md#boas-práticas-de-programação). Se o pedido contrariar um princípio de segurança, avise antes de implementar.
 - Faça a menor mudança que resolve o pedido por completo. Não refatore nem reformate código fora do escopo.
 - Encontrou outro problema? Relate, sem corrigir junto.
 - Corrija a causa, não o sintoma. Não desative teste, lint ou validação para fazer algo passar.
@@ -21,10 +38,11 @@ Complementa as [regras gerais](./REGRAS_GERAIS.md), que também valem para a IA.
 - Adicionar ou atualizar dependências.
 - Apagar dados, resetar o banco ou editar uma migração já aplicada.
 - Mudar autenticação, autorização ou o fluxo de pagamentos além do que foi pedido.
-- Fazer merge, force push ou reescrever histórico.
+- Fazer merge na `main`, force push ou reescrever histórico.
 
 ## Nunca
 
+- Fazer commit ou push direto na `main`.
 - Ler, exibir ou versionar segredos do `.env`. Para saber quais variáveis existem, use o `.env.example`.
 - Usar credenciais de produção. MercadoPago, só com token de teste.
 - Inventar endpoint, campo ou resultado de teste.
@@ -34,5 +52,5 @@ Complementa as [regras gerais](./REGRAS_GERAIS.md), que também valem para a IA.
 
 - Rode as verificações listadas no guia do projeto.
 - Informe o que foi verificado, o que falhou e o que não pôde ser executado.
-- Revise o diff e remova código morto, logs de depuração e arquivos temporários.
+- Revise o diff com foco em segurança e remova código morto, logs de depuração e arquivos temporários.
 - Confira a [paridade entre as APIs](./REGRAS_GERAIS.md#paridade-entre-as-apis).
