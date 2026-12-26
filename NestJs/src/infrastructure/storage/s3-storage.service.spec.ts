@@ -8,3 +8,12 @@ it('download lê o stream do S3', async () => {
 
   expect((await service.download('k')).toString()).toBe('oi');
 });
+
+it('não sobrescreve uploads com o mesmo nome', async () => {
+  jest.spyOn(S3Client.prototype, 'send').mockResolvedValue({} as never);
+  jest.spyOn(Date, 'now').mockReturnValue(1);
+  const service = new S3StorageService({ get: () => 'x' } as any);
+  const file = { originalname: 'a.txt', buffer: Buffer.from('') } as Express.Multer.File;
+
+  expect((await service.upload(file)).key).not.toBe((await service.upload(file)).key);
+});
