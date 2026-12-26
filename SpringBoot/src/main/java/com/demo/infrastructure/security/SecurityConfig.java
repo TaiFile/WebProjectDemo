@@ -26,7 +26,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.OrRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
@@ -47,19 +47,19 @@ public class SecurityConfig {
     private RSAPrivateKey privateKey;
 
     private final RequestMatcher publicEndpoints = new OrRequestMatcher(
-            new AntPathRequestMatcher("/auth/**", HttpMethod.POST.name()),
-            new AntPathRequestMatcher("/auth/**", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/products", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/products/*", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/webhooks/mercadopago", HttpMethod.POST.name()),
-            new AntPathRequestMatcher("/payments/success", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/payments/failure", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/payments/pending", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/health", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/api-docs/**", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/swagger-ui/**", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/swagger-ui.html", HttpMethod.GET.name()),
-            new AntPathRequestMatcher("/**", HttpMethod.OPTIONS.name())
+            PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "/auth/**"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/auth/**"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/products"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/products/*"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "/webhooks/mercadopago"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/payments/success"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/payments/failure"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/payments/pending"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/health"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/api-docs/**"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/swagger-ui/**"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/swagger-ui.html"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.OPTIONS, "/**")
     );
 
     @Bean

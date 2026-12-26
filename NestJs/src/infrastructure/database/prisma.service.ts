@@ -1,5 +1,6 @@
 import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
@@ -9,13 +10,15 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   private s3Client: S3Client;
 
   constructor() {
-    super();
+    super({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
     this.s3Client = new S3Client({ region: process.env.AWS_REGION || 'us-east-1' });
   }
 
   async onModuleInit() {
     try {
       await this.$connect();
+      // com driver adapter o $connect não abre conexão; a consulta detecta banco fora do ar
+      await this.$queryRaw`SELECT 1`;
       this.logger.log('✅ Database connected successfully');
     } catch (error) {
       this.logger.error('❌ Failed to connect to database', error);
