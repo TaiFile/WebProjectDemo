@@ -24,8 +24,6 @@ export class AllExceptionsFilter implements ExceptionFilter {
       status = exception.getStatus();
       const exceptionResponse = exception.getResponse();
       message = typeof exceptionResponse === 'string' ? exceptionResponse : exceptionResponse;
-    } else if (exception instanceof Error) {
-      message = exception.message;
     }
 
     const errorResponse = {

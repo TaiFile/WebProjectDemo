@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { randomUUID } from 'crypto';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { IStorageService, UploadResult } from './storage.interface';
@@ -24,7 +25,7 @@ export class LocalStorageService implements IStorageService {
   }
 
   async upload(file: Express.Multer.File, customPath?: string): Promise<UploadResult> {
-    const fileName = `${Date.now()}-${file.originalname}`;
+    const fileName = `${randomUUID()}-${file.originalname}`;
     const filePath = customPath
       ? path.join(this.uploadPath, customPath, fileName)
       : path.join(this.uploadPath, fileName);

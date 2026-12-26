@@ -36,18 +36,6 @@ export class UsersRepository {
   }
 
   /**
-   * Criar usuário dentro de uma transação
-   */
-  async createWithTransaction(
-    tx: Parameters<Parameters<PrismaService['$transaction']>[0]>[0],
-    data: CreateUserData,
-  ): Promise<User> {
-    return tx.user.create({
-      data,
-    });
-  }
-
-  /**
    * Buscar usuário por ID da aplicação
    */
   async findById(id: string): Promise<User | null> {
@@ -139,12 +127,5 @@ export class UsersRepository {
       where: { email },
     });
     return !!user;
-  }
-
-  /**
-   * Executar operação em transação
-   */
-  async transaction<T>(fn: (tx: any) => Promise<T>): Promise<T> {
-    return this.prisma.$transaction(fn);
   }
 }

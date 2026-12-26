@@ -1,9 +1,6 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import {
-  ProductsRepository,
-  CreateProductData,
-  UpdateProductData,
-} from './repositories/products.repository';
+import { ForbiddenAccessException } from '@common/exceptions/forbidden.exception';
+import { ProductsRepository, CreateProductData } from './repositories/products.repository';
 import { ProductResponseDto } from './dtos/product-response.dto';
 // import { CategoriesRepository } from '@features/categories/repositories';
 
@@ -87,12 +84,14 @@ export class ProductsService {
 
   async update(
     productId: string,
+    userId: string,
     updateProductRequest: UpdateProductRequest,
   ): Promise<UpdateProductResponse> {
     const product = await this.productsRepository.findById(productId);
     if (!product) {
       throw new NotFoundException('Produto não encontrado');
     }
+    this.assertOwner(product, userId);
     if (updateProductRequest.price !== undefined && updateProductRequest.price <= 0) {
       throw new BadRequestException('Preço deve ser maior que zero');
     }
@@ -111,21 +110,7 @@ export class ProductsService {
     //   }
     // }
 
-    const updateData: UpdateProductData = {
-      ...(updateProductRequest.name && { name: updateProductRequest.name }),
-      ...(updateProductRequest.description && {
-        description: updateProductRequest.description,
-      }),
-      ...(updateProductRequest.price && { price: updateProductRequest.price }),
-      ...(updateProductRequest.stock !== undefined && {
-        stock: updateProductRequest.stock,
-      }),
-      ...(updateProductRequest.imageUrl && {
-        imageUrl: updateProductRequest.imageUrl,
-      }),
-    };
-
-    const updatedProduct = await this.productsRepository.update(productId, updateData);
+    const updatedProduct = await this.productsRepository.update(productId, updateProductRequest);
 
     return {
       product: this.mapToProductResponse(updatedProduct),
@@ -161,14 +146,21 @@ export class ProductsService {
     return this.mapToProductResponse(product);
   }
 
-  async delete(productId: string): Promise<void> {
-    const exists = await this.productsRepository.exists(productId);
+  async delete(productId: string, userId: string): Promise<void> {
+    const product = await this.productsRepository.findById(productId);
 
-    if (!exists) {
+    if (!product) {
       throw new NotFoundException('Produto não encontrado');
     }
+    this.assertOwner(product, userId);
 
     await this.productsRepository.delete(productId);
+  }
+
+  private assertOwner(product: { createdById: string }, userId: string) {
+    if (product.createdById !== userId) {
+      throw new ForbiddenAccessException('Você não tem permissão para alterar este produto');
+    }
   }
 
   private mapToProductResponse(product: any): ProductResponseDto {

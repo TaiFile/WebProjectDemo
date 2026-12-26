@@ -72,11 +72,12 @@ export class ProductsController {
   @Put(':id')
   @HttpCode(200)
   async update(
+    @CurrentUser() user: UserPayload,
     @Param('id') id: string,
     @Body(new ZodValidationPipe(UpdateProductSchema))
     updateProductDto: any,
   ) {
-    const { product } = await this.productsService.update(id, updateProductDto);
+    const { product } = await this.productsService.update(id, user.sub, updateProductDto);
     return product;
   }
 
@@ -85,7 +86,7 @@ export class ProductsController {
    */
   @Delete(':id')
   @HttpCode(204)
-  async delete(@Param('id') id: string) {
-    await this.productsService.delete(id);
+  async delete(@CurrentUser() user: UserPayload, @Param('id') id: string) {
+    await this.productsService.delete(id, user.sub);
   }
 }

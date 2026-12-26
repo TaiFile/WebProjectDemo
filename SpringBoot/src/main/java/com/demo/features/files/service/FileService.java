@@ -30,7 +30,7 @@ public class FileService {
     @Transactional
     public UploadResponse upload(String userId, MultipartFile file) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("UsuÃƒÂ¯Ã‚Â¿Ã‚Â½rio nÃƒÂ¯Ã‚Â¿Ã‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         StoredFile storedFile = storageService.upload(file);
 
@@ -63,14 +63,14 @@ public class FileService {
 
     public FileResponse getById(String id, String userId) {
         FileEntity file = fileRepository.findByIdAndUploadedById(id, userId)
-                .orElseThrow(() -> new ResourceNotFoundException("Arquivo nÃƒÂ¯Ã‚Â¿Ã‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Arquivo não encontrado"));
 
         return mapToResponse(file);
     }
 
     public byte[] download(String id, String userId) {
         FileEntity file = fileRepository.findByIdAndUploadedById(id, userId)
-                .orElseThrow(() -> new ResourceNotFoundException("Arquivo nÃƒÂ¯Ã‚Â¿Ã‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Arquivo não encontrado"));
 
         return storageService.download(file.getStoredName());
     }
@@ -78,7 +78,7 @@ public class FileService {
     @Transactional
     public void delete(String id, String userId) {
         FileEntity file = fileRepository.findByIdAndUploadedById(id, userId)
-                .orElseThrow(() -> new ResourceNotFoundException("Arquivo nÃƒÂ¯Ã‚Â¿Ã‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Arquivo não encontrado"));
 
         storageService.delete(file.getStoredName());
         fileRepository.delete(file);

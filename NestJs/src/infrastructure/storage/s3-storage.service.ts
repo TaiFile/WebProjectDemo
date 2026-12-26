@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { randomUUID } from 'crypto';
 import {
   S3Client,
   PutObjectCommand,
@@ -39,7 +40,7 @@ export class S3StorageService implements IStorageService {
   }
 
   async upload(file: Express.Multer.File, customPath?: string): Promise<UploadResult> {
-    const fileName = `${Date.now()}-${file.originalname}`;
+    const fileName = `${randomUUID()}-${file.originalname}`;
     const key = customPath ? `${customPath}/${fileName}` : fileName;
 
     try {
@@ -71,8 +72,7 @@ export class S3StorageService implements IStorageService {
       const result = await this.s3.send(
         new GetObjectCommand({ Bucket: this.bucketName, Key: key }),
       );
-      const body = result.Body as unknown as Buffer | Uint8Array | Blob | string;
-      return Buffer.isBuffer(body) ? body : Buffer.from(body as any);
+      return Buffer.from(await result.Body.transformToByteArray());
     } catch (error) {
       this.logger.error(`Failed to download file from S3: ${key}`, error);
       throw new Error(`File not found: ${key}`);
