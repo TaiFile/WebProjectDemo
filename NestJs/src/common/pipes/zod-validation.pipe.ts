@@ -14,7 +14,7 @@ export class ZodValidationPipe implements PipeTransform {
     try {
       return this.schema.parse(value);
     } catch (error: any) {
-      const formattedErrors: ValidationError[] = error.errors.map((e: any) => ({
+      const formattedErrors: ValidationError[] = error.issues.map((e: any) => ({
         path: e.path.join('.'),
         message: e.message,
       }));
