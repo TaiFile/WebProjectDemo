@@ -95,6 +95,9 @@
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
     },
+    "moduleNameMapper": {
+      "^@(common|infrastructure|features)/(.*)$": "<rootDir>/$1/$2"
+    },
     "collectCoverageFrom": [
       "**/*.(t|j)s"
     ],
