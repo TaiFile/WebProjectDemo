@@ -66,7 +66,7 @@ public class ProductService {
 
     public ProductListResponse list(int page, int limit, String search) {
         Pageable pageable = PageRequest.of(page - 1, Math.min(limit, 100), Sort.by("createdAt").descending());
-        Page<Product> productPage = productRepository.findAllWithSearch(search == null ? "" : search, pageable);
+        Page<Product> productPage = productRepository.findAllWithSearch(search, pageable);
 
         List<ProductResponse> products = productPage.getContent()
                 .stream()
