@@ -23,7 +23,6 @@ public class MailService {
     @Value("${app.frontend-url:http://localhost:3000}")
     private String frontendUrl;
 
-    @Async
     public void sendEmail(String to, String subject, String htmlContent) {
         try {
             MimeMessage message = mailSender.createMimeMessage();
@@ -41,6 +40,7 @@ public class MailService {
         }
     }
 
+    @Async
     public void sendConfirmationEmail(String email, String token) {
         String confirmationUrl = frontendUrl + "/auth/confirm-email?token=" + token;
 
@@ -83,6 +83,7 @@ public class MailService {
         sendEmail(email, "✉️ Confirme seu email", html);
     }
 
+    @Async
     public void sendResetPasswordEmail(String email, String token) {
         String resetUrl = frontendUrl + "/auth/reset-password?token=" + token;
 
