@@ -51,6 +51,7 @@ public class SecurityConfig {
             new AntPathRequestMatcher("/auth/**", HttpMethod.GET.name()),
             new AntPathRequestMatcher("/products", HttpMethod.GET.name()),
             new AntPathRequestMatcher("/products/*", HttpMethod.GET.name()),
+            new AntPathRequestMatcher("/webhooks/mercadopago", HttpMethod.POST.name()),
             new AntPathRequestMatcher("/health", HttpMethod.GET.name()),
             new AntPathRequestMatcher("/v3/api-docs/**", HttpMethod.GET.name()),
             new AntPathRequestMatcher("/swagger-ui/**", HttpMethod.GET.name()),

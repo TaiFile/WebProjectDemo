@@ -77,7 +77,7 @@ public class MercadoPagoService {
                     .items(List.of(item))
                     .externalReference(externalReference)
                     .backUrls(backUrls)
-                    .notificationUrl(appUrl + "/webhooks/mercadopago");
+                    .notificationUrl(appUrl + "/api/webhooks/mercadopago");
 
             if (payerEmail != null && !payerEmail.isBlank()) {
                 PreferencePayerRequest payer = PreferencePayerRequest.builder()
