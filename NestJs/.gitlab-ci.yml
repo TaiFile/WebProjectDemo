@@ -4,7 +4,7 @@ stages:
   - test
 
 variables:
-  NODE_VERSION: "20"
+  NODE_VERSION: "24"
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
 
 cache:

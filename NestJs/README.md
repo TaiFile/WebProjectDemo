@@ -88,7 +88,7 @@ src/
 
 ### Pré-requisitos
 
-- Node.js 18+
+- Node.js 24.15+
 - Docker & Docker Compose
 - npm ou yarn
 
