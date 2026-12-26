@@ -22,14 +22,14 @@ public class UserService {
 
     public UserResponse getById(String id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("UsuÃƒÆ’Ã‚Â¡rio nÃƒÆ’Ã‚Â£o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         return mapToResponse(user);
     }
 
     public UserResponse getByEmail(String email) {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("UsuÃƒÆ’Ã‚Â¡rio nÃƒÆ’Ã‚Â£o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         return mapToResponse(user);
     }
@@ -37,7 +37,7 @@ public class UserService {
     @Transactional
     public UserResponse update(String id, UpdateUserRequest request) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("UsuÃƒÆ’Ã‚Â¡rio nÃƒÆ’Ã‚Â£o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         if (request.name() != null) {
             user.setName(request.name());
@@ -57,7 +57,7 @@ public class UserService {
     @Transactional
     public void delete(String id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("UsuÃƒÆ’Ã‚Â¡rio nÃƒÆ’Ã‚Â£o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         userRepository.delete(user);
 
