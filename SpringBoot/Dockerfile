@@ -14,15 +14,13 @@ RUN mvn clean package -DskipTests -B
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-# Create non-root user
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+# Create non-root user and a writable uploads directory
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup \
+    && mkdir -p /app/uploads && chown appuser:appgroup /app/uploads
 USER appuser
 
 # Copy the built jar
 COPY --from=build /app/target/*.jar app.jar
-
-# Create uploads directory
-RUN mkdir -p /app/uploads
 
 EXPOSE 3000
 
