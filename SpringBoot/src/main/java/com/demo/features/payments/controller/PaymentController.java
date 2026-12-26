@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.HtmlUtils;
 import com.demo.features.payments.dto.CreatePreferenceRequest;
 import com.demo.features.payments.dto.PaymentResponse;
 import com.demo.features.payments.dto.PreferenceResponse;
@@ -102,13 +103,13 @@ public class PaymentController {
             </body>
             </html>
             """.formatted(
-                payment_id != null ? payment_id : "N/A",
-                status != null ? status : "approved",
-                payment_type != null ? payment_type : "N/A",
-                external_reference != null ? external_reference : "N/A"
+                HtmlUtils.htmlEscape(payment_id != null ? payment_id : "N/A"),
+                HtmlUtils.htmlEscape(status != null ? status : "approved"),
+                HtmlUtils.htmlEscape(payment_type != null ? payment_type : "N/A"),
+                HtmlUtils.htmlEscape(external_reference != null ? external_reference : "N/A")
             );
         
-        response.setContentType(MediaType.TEXT_HTML_VALUE);
+        response.setContentType("text/html;charset=UTF-8");
         response.getWriter().write(html);
     }
 
@@ -127,7 +128,7 @@ public class PaymentController {
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <title>Pagamento Recusado</title>
                 <style>
-                    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); }
+                    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
                     .container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; max-width: 500px; }
                     .error-icon { font-size: 80px; color: #f44336; margin-bottom: 20px; }
                     h1 { color: #333; margin-bottom: 10px; }
@@ -146,7 +147,7 @@ public class PaymentController {
             </html>
             """;
         
-        response.setContentType(MediaType.TEXT_HTML_VALUE);
+        response.setContentType("text/html;charset=UTF-8");
         response.getWriter().write(html);
     }
 
@@ -165,7 +166,7 @@ public class PaymentController {
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <title>Pagamento Pendente</title>
                 <style>
-                    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); }
+                    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
                     .container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; max-width: 500px; }
                     .pending-icon { font-size: 80px; color: #FF9800; margin-bottom: 20px; }
                     h1 { color: #333; margin-bottom: 10px; }
@@ -184,7 +185,7 @@ public class PaymentController {
             </html>
             """;
         
-        response.setContentType(MediaType.TEXT_HTML_VALUE);
+        response.setContentType("text/html;charset=UTF-8");
         response.getWriter().write(html);
     }
 }

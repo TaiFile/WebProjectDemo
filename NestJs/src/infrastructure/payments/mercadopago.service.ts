@@ -114,21 +114,6 @@ export class MercadoPagoService {
       if (data.type === 'payment') {
         const paymentId = data.data.id;
 
-        if (typeof paymentId === 'string' && paymentId.includes('-')) {
-          this.logger.warn(`⚠️  Test mode: Using mock payment data for ${paymentId}`);
-          return {
-            paymentId: paymentId,
-            status: 'approved',
-            statusDetail: 'accredited',
-            transactionAmount: 100.0,
-            externalReference: data.external_reference || 'test-reference',
-            paymentMethodId: 'master',
-            paymentTypeId: 'credit_card',
-            dateApproved: new Date().toISOString(),
-            metadata: {},
-          };
-        }
-
         const payment = await this.getPayment(paymentId);
 
         this.logger.log(`Payment webhook processed: ${paymentId} - Status: ${payment.status}`);

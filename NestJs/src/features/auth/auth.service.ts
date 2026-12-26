@@ -4,7 +4,7 @@ import * as bcrypt from 'bcrypt';
 import { UsersRepository } from '@features/users/repositories/users.repository';
 import { MailService } from '@infrastructure/mail/mail.service';
 import { CreateUserDto, LoginDto } from './dtos/auth.dtos';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 @Injectable()
 export class AuthService {
@@ -22,21 +22,24 @@ export class AuthService {
       throw new BadRequestException('Email já cadastrado');
     }
     const hashedPassword = await bcrypt.hash(password, 10);
-    const emailConfirmationToken = uuidv4();
+    const emailConfirmationToken = randomUUID();
     const emailConfirmationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 horas
-    const user = await this.usersRepository.transaction(async (tx) => {
-      const newUser = await this.usersRepository.createWithTransaction(tx, {
-        email,
-        name,
-        password: hashedPassword,
-        emailConfirmationToken,
-        emailConfirmationExpires,
-        emailConfirmed: false,
-      });
-      await this.mailService.sendConfirmationEmail(email, emailConfirmationToken);
-
-      return newUser;
+    const user = await this.usersRepository.create({
+      email,
+      name,
+      password: hashedPassword,
+      emailConfirmationToken,
+      emailConfirmationExpires,
+      emailConfirmed: false,
     });
+
+    try {
+      await this.mailService.sendConfirmationEmail(email, emailConfirmationToken);
+    } catch (error) {
+      // Sem reenvio de email, manter o usuário bloquearia um novo cadastro
+      await this.usersRepository.delete(user.id);
+      throw error;
+    }
 
     return {
       message: 'Usuário criado com sucesso. Verifique seu email para confirmar a conta.',

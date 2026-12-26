@@ -32,7 +32,7 @@ public class PaymentService {
     @Transactional
     public PreferenceResponse createPreference(String userId, CreatePreferenceRequest request) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("UsuÃƒÂ¯Ã‚Â¿Ã‚Â½rio nÃƒÂ¯Ã‚Â¿Ã‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
 
         BigDecimal totalAmount = request.unitPrice().multiply(BigDecimal.valueOf(request.quantity()));
 
@@ -81,7 +81,7 @@ public class PaymentService {
 
     public PaymentResponse getById(String id, String userId) {
         Payment payment = paymentRepository.findByIdAndUserId(id, userId)
-                .orElseThrow(() -> new ResourceNotFoundException("Pagamento nÃƒÂ¯Ã‚Â¿Ã‚Â½o encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Pagamento não encontrado"));
 
         return mapToResponse(payment);
     }
@@ -100,27 +100,23 @@ public class PaymentService {
                 return;
             }
 
-            try {
-                var mpPayment = mercadoPagoService.getPayment(paymentId);
-
-                if (mpPayment != null) {
-                    String externalReference = mpPayment.externalReference();
-                    Payment.PaymentStatus status = mapMercadoPagoStatus(mpPayment.status());
-
-                    paymentRepository.findById(externalReference)
-                            .ifPresent(payment -> {
-                                payment.setExternalId(paymentId);
-                                payment.setStatus(status);
-                                payment.setPaymentType(mpPayment.paymentType());
-                                paymentRepository.save(payment);
-
-                                log.info("Payment updated via webhook: {} - Status: {}", 
-                                        payment.getId(), status);
-                            });
-                }
-            } catch (Exception e) {
-                log.error("Error processing webhook for payment {}: {}", paymentId, e.getMessage());
+            var mpPayment = mercadoPagoService.getPayment(paymentId);
+            if (mpPayment.externalReference() == null) {
+                log.warn("Payment {} has no external reference", paymentId);
+                return;
             }
+
+            Payment.PaymentStatus status = mapMercadoPagoStatus(mpPayment.status());
+
+            paymentRepository.findById(mpPayment.externalReference())
+                    .ifPresent(payment -> {
+                        payment.setExternalId(paymentId);
+                        payment.setStatus(status);
+                        payment.setPaymentType(mpPayment.paymentType());
+                        paymentRepository.save(payment);
+
+                        log.info("Payment updated via webhook: {} - Status: {}", payment.getId(), status);
+                    });
         }
     }
 
@@ -130,6 +126,8 @@ public class PaymentService {
             case "rejected" -> Payment.PaymentStatus.REJECTED;
             case "cancelled" -> Payment.PaymentStatus.CANCELLED;
             case "in_process", "pending" -> Payment.PaymentStatus.IN_PROCESS;
+            case "in_mediation" -> Payment.PaymentStatus.IN_MEDIATION;
+            case "charged_back" -> Payment.PaymentStatus.CHARGED_BACK;
             case "refunded" -> Payment.PaymentStatus.REFUNDED;
             default -> Payment.PaymentStatus.PENDING;
         };
@@ -138,17 +136,17 @@ public class PaymentService {
     private PaymentResponse mapToResponse(Payment payment) {
         return new PaymentResponse(
                 payment.getId(),
-                payment.getExternalReference(),
+                payment.getExternalId(),
                 payment.getPreferenceId(),
+                payment.getTitle(),
                 payment.getDescription(),
-                payment.getDescription(),
-                1, // quantity hardcoded
-                payment.getAmount(),
+                payment.getQuantity(),
+                payment.getUnitPrice(),
                 payment.getAmount(),
                 payment.getStatus(),
-                null, // paymentType
-                null, // initPoint
-                null, // sandboxInitPoint
+                payment.getPaymentType(),
+                payment.getInitPoint(),
+                payment.getSandboxInitPoint(),
                 payment.getUser().getId(),
                 payment.getCreatedAt(),
                 payment.getUpdatedAt()

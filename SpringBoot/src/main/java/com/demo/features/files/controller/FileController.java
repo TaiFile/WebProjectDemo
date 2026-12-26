@@ -6,6 +6,7 @@ import com.demo.features.files.dto.FileResponse;
 import com.demo.features.files.dto.UploadResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @RestController
@@ -67,7 +69,8 @@ public class FileController {
         byte[] content = fileService.download(id, userId);
 
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + fileInfo.originalName() + "\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                        .filename(fileInfo.originalName(), StandardCharsets.UTF_8).build().toString())
                 .contentType(MediaType.parseMediaType(fileInfo.mimeType()))
                 .body(content);
     }

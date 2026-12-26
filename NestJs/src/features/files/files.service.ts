@@ -23,6 +23,9 @@ export class FilesService {
       throw new BadRequestException('Arquivo não enviado');
     }
 
+    // multer 1.x entrega o nome em latin1, corrompendo acentos
+    file.originalname = Buffer.from(file.originalname, 'latin1').toString('utf8');
+
     const uploadResult = await this.storageService.upload(file);
     const storageTypeConfig = this.storageService.getStorageType();
     const storageType = storageTypeConfig === 's3' ? StorageType.S3 : StorageType.LOCAL;
@@ -130,7 +133,7 @@ export class FilesService {
     if (!file) throw new NotFoundException('Arquivo não encontrado');
     if (file.uploadedById !== userId) throw new ForbiddenException('Você não tem permissão');
 
-    const url = await this.storageService.getUrl(file.storagePath);
+    const url = await this.storageService.getUrl(file.storagePath, expiresIn);
 
     return {
       url,

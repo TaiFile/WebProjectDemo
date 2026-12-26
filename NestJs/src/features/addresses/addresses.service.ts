@@ -40,13 +40,9 @@ export class AddressesService {
   ) {}
 
   async create(userId: string, dto: CreateAddressDto): Promise<AddressResponseDto> {
-    if (dto.isDefault) {
-      await this.addressesRepository.clearDefaultForUser(userId);
-    }
-
     let geocodeResult: GeocodingResult | null = null;
 
-    if (!dto.latitude || !dto.longitude) {
+    if (dto.latitude === undefined || dto.longitude === undefined) {
       const addressString = this.buildAddressString(dto);
       geocodeResult = await this.googleMapsService.geocode(addressString);
     }
@@ -68,6 +64,10 @@ export class AddressesService {
       formattedAddress: geocodeResult?.formattedAddress,
       placeId: geocodeResult?.placeId,
     };
+
+    if (dto.isDefault) {
+      await this.addressesRepository.clearDefaultForUser(userId);
+    }
 
     const address = await this.addressesRepository.create(createData);
 
@@ -110,15 +110,11 @@ export class AddressesService {
       throw new NotFoundException('Endereço não encontrado.');
     }
 
-    if (dto.isDefault) {
-      await this.addressesRepository.clearDefaultForUser(userId);
-    }
-
     let geocodeResult: GeocodingResult | null = null;
     const addressChanged =
       dto.street || dto.number || dto.neighborhood || dto.city || dto.state || dto.zipCode;
 
-    if (addressChanged && !dto.latitude && !dto.longitude) {
+    if (addressChanged && dto.latitude === undefined && dto.longitude === undefined) {
       const updatedAddressData = {
         street: dto.street ?? existingAddress.street,
         number: dto.number ?? existingAddress.number,
@@ -140,6 +136,10 @@ export class AddressesService {
       formattedAddress: geocodeResult?.formattedAddress ?? undefined,
       placeId: geocodeResult?.placeId ?? undefined,
     };
+
+    if (dto.isDefault) {
+      await this.addressesRepository.clearDefaultForUser(userId);
+    }
 
     const updatedAddress = await this.addressesRepository.update(addressId, updateData);
 
@@ -201,7 +201,7 @@ export class AddressesService {
       if (!addr) {
         throw new NotFoundException('Endereço de origem não encontrado.');
       }
-      if (!addr.latitude || !addr.longitude) {
+      if (addr.latitude === null || addr.longitude === null) {
         throw new BadRequestException('Endereço de origem não possui coordenadas.');
       }
       origin = { latitude: addr.latitude, longitude: addr.longitude };
@@ -217,7 +217,7 @@ export class AddressesService {
       if (!addr) {
         throw new NotFoundException('Endereço de destino não encontrado.');
       }
-      if (!addr.latitude || !addr.longitude) {
+      if (addr.latitude === null || addr.longitude === null) {
         throw new BadRequestException('Endereço de destino não possui coordenadas.');
       }
       destination = { latitude: addr.latitude, longitude: addr.longitude };
@@ -259,7 +259,7 @@ export class AddressesService {
     );
 
     const results: NearbyAddressResult[] = addresses
-      .filter((addr) => addr.latitude && addr.longitude)
+      .filter((addr) => addr.latitude !== null && addr.longitude !== null)
       .map((addr) => {
         const distanceInKm = this.googleMapsService.calculateStraightLineDistance(
           { latitude, longitude },
