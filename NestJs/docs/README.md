@@ -4,6 +4,10 @@ Bem-vindo à documentação completa do projeto NestJS. Esta documentação est�
 
 ## 📖 Índice
 
+### 🤖 Regras e IA
+- [Guia para IA](./IA.md)
+- [Regras gerais do repositório](../../docs/REGRAS_GERAIS.md)
+
 ### 🚀 Instalação e Setup
 - [Guia de Instalação](./INSTALACAO.md)
 - [Configuração do MinIO (S3 Local)](./MINIO.md)

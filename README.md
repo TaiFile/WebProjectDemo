@@ -193,6 +193,10 @@ npm run test:cov      # cobertura
 
 ## 📚 Documentação Adicional
 
+- 📐 [Regras gerais e índice](./docs/README.md)
+- 🤖 [Guia para agentes de IA](./docs/IA.md)
+- ☕ [Documentação Spring Boot](./SpringBoot/docs/README.md)
+
 O projeto NestJS inclui guias detalhados em [`NestJs/docs/`](./NestJs/docs/):
 
 - 📖 [Índice da Documentação](./NestJs/docs/README.md)
