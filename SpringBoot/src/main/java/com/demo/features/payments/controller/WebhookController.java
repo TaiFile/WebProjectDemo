@@ -17,7 +17,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/webhooks")
 @RequiredArgsConstructor
-@Tag(name = "Webhooks", description = "Endpoints de webhook para integraÃƒÂ§ÃƒÂµes")
+@Tag(name = "Webhooks", description = "Endpoints de webhook para integrações")
 public class WebhookController {
 
     private final PaymentService paymentService;
@@ -26,12 +26,8 @@ public class WebhookController {
     public ResponseEntity<Void> mercadoPagoWebhook(@RequestBody Map<String, Object> data) {
         log.info("MercadoPago webhook received: {}", data);
 
-        try {
-            paymentService.processWebhook(data);
-            return ResponseEntity.ok().build();
-        } catch (Exception e) {
-            log.error("Error processing MercadoPago webhook", e);
-            return ResponseEntity.ok().build();
-        }
+        // Falhas viram 5xx para o MercadoPago reenviar a notificação
+        paymentService.processWebhook(data);
+        return ResponseEntity.ok().build();
     }
 }
