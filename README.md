@@ -11,7 +11,7 @@ Este repositório contém **duas implementações** completas do mesmo backend, 
 | | [NestJS](./NestJs/) | [Spring Boot](./SpringBoot/) |
 |---|---|---|
 | **Linguagem** | TypeScript | Java 21 |
-| **Framework** | NestJS 10 | Spring Boot 3.5 |
+| **Framework** | NestJS 10 | Spring Boot 4.2 |
 | **Banco de Dados** | PostgreSQL + Prisma ORM | PostgreSQL + Spring Data JPA |
 | **Migrações** | Prisma Migrate | Flyway |
 | **Autenticação** | JWT (bcrypt + @nestjs/jwt) | JWT (Spring Security + OAuth2 Resource Server) |

@@ -1,6 +1,6 @@
 # WebProjectDemo - Spring Boot API
 
-> 🚀 Backend production-ready em **Java 21 + Spring Boot 3.3** com **Vertical Slice Architecture**
+> 🚀 Backend production-ready em **Java 21 + Spring Boot 4.2** com **Vertical Slice Architecture**
 
 Este projeto é uma réplica do backend NestJS, portado para o ecossistema Java com as mesmas funcionalidades e arquitetura.
 
@@ -10,7 +10,7 @@ Este projeto é uma réplica do backend NestJS, portado para o ecossistema Java 
 
 | Categoria | Tecnologia |
 |-----------|------------|
-| **Core** | Java 21, Spring Boot 3.3 |
+| **Core** | Java 21, Spring Boot 4.2 |
 | **Database** | PostgreSQL 16, Spring Data JPA, Flyway |
 | **Auth** | Spring Security 6, JWT (JJWT) |
 | **Docs** | SpringDoc OpenAPI (Swagger UI) |
