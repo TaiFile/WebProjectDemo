@@ -85,7 +85,7 @@ public ResponseEntity<Void> delete(@PathVariable String id) {
 Consulte os arquivos:
 - `CHECKLIST_MIGRACAO.md` - Passo a passo completo
 - `MIGRATION_SECURITY.md` - Guia detalhado
-- `ProductControllerExample.java` - 10 exemplos de @PreAuthorize
+- `ProductControllerExample.java.txt` - 10 exemplos de @PreAuthorize
 
 ---
 
