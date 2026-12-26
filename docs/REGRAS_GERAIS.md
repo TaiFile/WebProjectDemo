@@ -56,7 +56,7 @@ Fontes: [Zero Trust](https://www.cloudflare.com/learning/security/glossary/what-
 - **Sem duplicação (DRY)**: cada regra de negócio existe em um só lugar. Código parecido por coincidência não precisa ser unificado.
 - **Nomes claros**: o nome diz a intenção. Comentário explica o porquê, não o quê.
 - **Erros explícitos**: não engula exceções. Trate o erro ou deixe subir para o handler global.
-- **Testes**: correção de bug e regra de negócio nova vêm com teste, que cobre também os casos de erro.
+- **Testes**: correção de bug e regra de negócio nova vêm com teste. Veja [quando e como testar](./TESTES.md).
 - **Consistência**: siga o padrão do código ao redor e o formatador do projeto.
 - **Idioma**: nomes de código em inglês; mensagens ao usuário e documentação em português.
 - **Codificação**: arquivos em UTF-8. Se aparecer texto como `Ã§`, a codificação foi corrompida.
@@ -95,4 +95,4 @@ Commits seguem o [Conventional Commits 1.0.0](https://www.conventionalcommits.or
 
 - Tipo em minúsculas; descrição em português. Na branch, use minúsculas, hífens e nenhum acento.
 - Mudança incompatível leva `!` antes dos dois-pontos, como em `feat(api)!: remove campo do pagamento`, ou o rodapé `BREAKING CHANGE: descrição`.
-- Um assunto por commit e por PR. A descrição do PR diz o que mudou, por quê e como foi testado.
+- Um assunto por commit e por PR. A descrição do PR segue o [modelo](../.github/pull_request_template.md).

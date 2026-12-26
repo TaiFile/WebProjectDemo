@@ -6,6 +6,8 @@ Aqui fica o que vale para o repositório inteiro. O que é específico de uma st
 |---|---|
 | [REGRAS_GERAIS.md](./REGRAS_GERAIS.md) | Arquitetura, paridade entre as APIs, segurança e git |
 | [IA.md](./IA.md) | Como agentes de IA devem trabalhar aqui |
+| [TESTES.md](./TESTES.md) | Quando e como criar testes |
+| [decisoes/](./decisoes/README.md) | Por que as escolhas importantes foram feitas |
 | [NestJs/docs](../NestJs/docs/README.md) | Guias do projeto NestJS |
 | [SpringBoot/docs](../SpringBoot/docs/README.md) | Guias do projeto Spring Boot |
 

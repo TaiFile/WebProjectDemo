@@ -38,6 +38,15 @@ features/<nome>/
 - **Erros**: lance exceções HTTP do Nest (`NotFoundException`, `BadRequestException`). O `AllExceptionsFilter`, já global, formata a resposta.
 - **Configuração**: leia variáveis com `ConfigService`, não com `process.env`.
 
+## Testes
+
+Quando criar: veja o [guia de testes](../../docs/TESTES.md).
+
+- Jest, com o arquivo `*.spec.ts` ao lado do código testado.
+- **Service**: instancie direto, com o repository simulado. Exemplo: `products.service.spec.ts`.
+- **Rotas**: `Test.createTestingModule` com `supertest`, trocando o `JwtAuthGuard` por um simulado. Exemplo: `payments.controller.spec.ts`.
+- Um arquivo só: `npm test -- products.service`.
+
 ## Cuidados
 
 - `RolesGuard` não está implementado: nega qualquer rota que use `@Roles`.

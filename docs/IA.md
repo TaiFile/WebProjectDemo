@@ -21,6 +21,7 @@ Confira a branch de novo antes de cada commit e push. Se estiver na `main`, não
 ## Antes de alterar
 
 - Leia o guia do projeto e uma feature parecida. `products` é a referência mais simples nos dois projetos.
+- Consulte os [registros de decisão](./decisoes/README.md) antes de mudar algo que pareça estranho: pode ser proposital.
 - Procure o que já existe antes de criar helper, serviço ou exceção.
 - Confie no código, não na documentação, quando os dois divergirem, e avise sobre a divergência.
 - Pergunte quando a dúvida mudar o resultado. Nos demais casos, siga o padrão existente e diga o que assumiu.
@@ -30,6 +31,7 @@ Confira a branch de novo antes de cada commit e push. Se estiver na `main`, não
 - Siga sempre os [princípios de segurança](./REGRAS_GERAIS.md#segurança) e as [boas práticas de programação](./REGRAS_GERAIS.md#boas-práticas-de-programação). Se o pedido contrariar um princípio de segurança, avise antes de implementar.
 - Faça a menor mudança que resolve o pedido por completo. Não refatore nem reformate código fora do escopo.
 - Encontrou outro problema? Relate, sem corrigir junto.
+- Crie os testes necessários junto com a mudança, sem esperar que peçam, seguindo o [guia de testes](./TESTES.md).
 - Corrija a causa, não o sintoma. Não desative teste, lint ou validação para fazer algo passar.
 - Mudou comportamento, rota ou variável de ambiente? Atualize a documentação no mesmo PR.
 
@@ -50,7 +52,8 @@ Confira a branch de novo antes de cada commit e push. Se estiver na `main`, não
 
 ## Antes de concluir
 
-- Rode as verificações listadas no guia do projeto.
+- Confirme que toda mudança que [exige teste](./TESTES.md#quando-criar-teste) tem um.
+- Rode as verificações listadas no guia do projeto, com a suíte de testes completa.
 - Informe o que foi verificado, o que falhou e o que não pôde ser executado.
 - Revise o diff com foco em segurança e remova código morto, logs de depuração e arquivos temporários.
 - Confira a [paridade entre as APIs](./REGRAS_GERAIS.md#paridade-entre-as-apis).

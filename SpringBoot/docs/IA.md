@@ -38,6 +38,15 @@ As entidades JPA ficam em `com.demo.domain`, não dentro da feature.
 - **Swagger**: rotas protegidas levam `@SecurityRequirement(name = "bearerAuth")`.
 - **Dinheiro**: `BigDecimal`, comparado com `compareTo`.
 
+## Testes
+
+Quando criar: veja o [guia de testes](../../docs/TESTES.md).
+
+- JUnit 5, AssertJ e Mockito, em `src/test/java`, no mesmo pacote do código testado.
+- **Integração**: estenda `IntegrationTest`, que já sobe o PostgreSQL e gera as chaves JWT, e use `MockMvc`. Use `@Transactional` para desfazer os dados e `@MockitoBean` para serviços externos. Exemplo: `PublicEndpointsIntegrationTest`.
+- **Unitário**: sem contexto do Spring. Exemplo: `GlobalExceptionHandlerTest`.
+- Uma classe só: `mvn test -Dtest=NomeDaClasse`.
+
 ## Cuidados
 
 - O prefixo `/api` vem do `context-path`. Não o repita em `@RequestMapping` nem no `SecurityConfig`.
