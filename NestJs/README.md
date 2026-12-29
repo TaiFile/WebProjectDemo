@@ -37,8 +37,8 @@ src/
 ## 🎯 Features
 
 ### 1. 🔐 Autenticação (JWT)
-- `POST /auth/register` - Registro de usuário
-- `POST /auth/login` - Login (retorna JWT)
+- `POST /auth/register` - Registro de usuário (limite de 10 por minuto por IP)
+- `POST /auth/login` - Login (retorna JWT; limite de 10 por minuto por IP)
 - `POST /auth/confirm-email` - Confirmação de email
 - Emails automáticos com Nodemailer
 - Senhas hasheadas com bcrypt

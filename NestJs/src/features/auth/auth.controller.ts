@@ -1,4 +1,5 @@
-import { Controller, Post, Body, HttpCode } from '@nestjs/common';
+import { Controller, Post, Body, HttpCode, UseGuards } from '@nestjs/common';
+import { RateLimitGuard } from '@common/guards/rate-limit.guard';
 import { AuthService } from './auth.service';
 import { CreateUserSchema, LoginSchema, ConfirmEmailSchema } from './dtos/auth.dtos';
 import { ZodValidationPipe } from '@common/pipes/zod-validation.pipe';
@@ -8,6 +9,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
+  @UseGuards(RateLimitGuard)
   @HttpCode(201)
   async register(
     @Body(new ZodValidationPipe(CreateUserSchema))
@@ -26,6 +28,7 @@ export class AuthController {
   }
 
   @Post('login')
+  @UseGuards(RateLimitGuard)
   @HttpCode(200)
   async login(
     @Body(new ZodValidationPipe(LoginSchema))
