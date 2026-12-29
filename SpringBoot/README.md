@@ -169,6 +169,8 @@ Configure o `MERCADOPAGO_ACCESS_TOKEN` no `.env` para habilitar:
 - Webhooks para atualização de status
 - Suporte a PIX, Cartão de Crédito e Boleto
 
+Para receber webhooks, configure também `MERCADOPAGO_WEBHOOK_SECRET` com a assinatura secreta do painel do MercadoPago (Suas integrações > Webhooks). Sem ela, todo webhook é recusado com 401.
+
 ---
 
 ## 🗺️ Geolocalização

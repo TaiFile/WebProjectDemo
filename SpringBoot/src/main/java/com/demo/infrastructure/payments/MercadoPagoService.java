@@ -7,10 +7,13 @@ import com.mercadopago.client.preference.PreferenceClient;
 import com.mercadopago.client.preference.PreferenceItemRequest;
 import com.mercadopago.client.preference.PreferencePayerRequest;
 import com.mercadopago.client.preference.PreferenceRequest;
+import com.mercadopago.exceptions.MPInvalidWebhookSignatureException;
 import com.mercadopago.resources.payment.Payment;
 import com.mercadopago.resources.preference.Preference;
+import com.mercadopago.webhook.WebhookSignatureValidator;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -23,13 +26,16 @@ public class MercadoPagoService {
     private final PreferenceClient preferenceClient;
     private final PaymentClient paymentClient;
     private final String appUrl;
+    private final String webhookSecret;
     private final boolean isConfigured;
 
     public MercadoPagoService(
             @Value("${app.mercadopago.access-token:}") String accessToken,
-            @Value("${app.url:http://localhost:3000}") String appUrl
+            @Value("${app.url:http://localhost:3000}") String appUrl,
+            @Value("${app.mercadopago.webhook-secret:}") String webhookSecret
     ) {
         this.appUrl = appUrl;
+        this.webhookSecret = webhookSecret;
 
         if (accessToken != null && !accessToken.isBlank()) {
             MercadoPagoConfig.setAccessToken(accessToken);
@@ -98,6 +104,24 @@ public class MercadoPagoService {
         } catch (Exception e) {
             log.error("Failed to create preference: {}", e.getMessage());
             throw new RuntimeException("Failed to create payment preference", e);
+        }
+    }
+
+    public void validateWebhookSignature(String signature, String requestId, String dataId) {
+        if (webhookSecret.isBlank()) {
+            log.error("MercadoPago webhook secret not configured - webhook rejected");
+            throw new BadCredentialsException("Assinatura inválida");
+        }
+
+        // sem id, o validador do SDK aceitaria uma assinatura que não cobre pagamento nenhum
+        if (dataId == null || dataId.isBlank()) {
+            throw new BadCredentialsException("Assinatura inválida");
+        }
+
+        try {
+            WebhookSignatureValidator.validate(signature, requestId, dataId, webhookSecret);
+        } catch (MPInvalidWebhookSignatureException e) {
+            throw new BadCredentialsException("Assinatura inválida", e);
         }
     }
 

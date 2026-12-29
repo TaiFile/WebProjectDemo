@@ -1,7 +1,17 @@
+import { createHmac } from 'crypto';
+import { UnauthorizedException } from '@nestjs/common';
 import { MercadoPagoService } from '@infrastructure/payments/mercadopago.service';
 import { PaymentsService } from './payments.service';
 
-const webhook = { type: 'payment', data: { id: 'fake-1' }, external_reference: 'ref' };
+const sign = (manifest: string) =>
+  `ts=1704908010,v1=${createHmac('sha256', 'token').update(manifest).digest('hex')}`;
+
+const webhook = {
+  type: 'payment',
+  dataId: '123',
+  requestId: 'req-1',
+  signature: sign('id:123;request-id:req-1;ts:1704908010;'),
+};
 
 function setup(mpPayment: object) {
   const prisma = {
@@ -47,4 +57,36 @@ it('propaga falha do MercadoPago para que a notificação seja reenviada', async
 
   await expect(service.processWebhook(webhook)).rejects.toThrow('fora do ar');
   expect(prisma.payment.update).not.toHaveBeenCalled();
+});
+
+it('aceita notificação assinada sem x-request-id', async () => {
+  const { prisma, service } = setup({ id: 1, status: 'approved', external_reference: 'ref' });
+  await service.processWebhook({
+    ...webhook,
+    requestId: undefined,
+    signature: sign('id:123;ts:1704908010;'),
+  });
+  expect(prisma.payment.update).toHaveBeenCalled();
+});
+
+it.each([
+  ['sem assinatura', { signature: undefined }],
+  ['com assinatura malformada', { signature: 'abc' }],
+  ['com assinatura de outro segredo', { signature: `ts=1704908010,v1=${'a'.repeat(64)}` }],
+  ['com id diferente do assinado', { dataId: '999' }],
+  [
+    'sem id',
+    { dataId: undefined, signature: sign('id:undefined;request-id:req-1;ts:1704908010;') },
+  ],
+])('recusa webhook %s', async (_, change) => {
+  const { prisma, service } = setup({ id: 1, status: 'approved', external_reference: 'ref' });
+  await expect(service.processWebhook({ ...webhook, ...change })).rejects.toThrow(
+    UnauthorizedException,
+  );
+  expect(prisma.payment.update).not.toHaveBeenCalled();
+});
+
+it('recusa todo webhook quando o segredo não está configurado', async () => {
+  const mercadoPago = new MercadoPagoService({ get: () => undefined } as any);
+  await expect(mercadoPago.processWebhook(webhook)).rejects.toThrow(UnauthorizedException);
 });

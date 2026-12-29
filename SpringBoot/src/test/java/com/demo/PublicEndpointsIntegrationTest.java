@@ -64,7 +64,7 @@ class PublicEndpointsIntegrationTest extends IntegrationTest {
         when(mercadoPago.getPayment("123"))
                 .thenReturn(new PaymentResult("123", "approved", payment.getId(), "credit_card"));
 
-        mvc.perform(post("/webhooks/mercadopago").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/webhooks/mercadopago?data.id=123").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"type\":\"payment\",\"data\":{\"id\":\"123\"}}"))
                 .andExpect(status().isOk());
 

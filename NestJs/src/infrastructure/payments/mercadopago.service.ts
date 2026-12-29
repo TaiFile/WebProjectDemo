@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { createHmac, timingSafeEqual } from 'crypto';
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MercadoPagoConfig, Preference, Payment } from 'mercadopago';
 
@@ -15,6 +16,13 @@ export interface PreferenceResponse {
   id: string;
   initPoint: string;
   sandboxInitPoint: string;
+}
+
+export interface WebhookNotification {
+  type: string;
+  dataId: string;
+  requestId?: string;
+  signature?: string;
 }
 
 @Injectable()
@@ -107,12 +115,41 @@ export class MercadoPagoService {
     }
   }
 
-  async processWebhook(data: any) {
-    try {
-      this.logger.log(`Processing webhook: ${JSON.stringify(data)}`);
+  // Mesmo formato do WebhookSignatureValidator do SDK Java; o SDK do Node instalado não tem um.
+  private assertValidSignature({ dataId, requestId, signature }: WebhookNotification) {
+    const secret = this.configService.get<string>('MERCADOPAGO_WEBHOOK_SECRET');
+    if (!secret) {
+      this.logger.error('MERCADOPAGO_WEBHOOK_SECRET not configured - webhook rejected');
+      throw new UnauthorizedException('Assinatura inválida');
+    }
 
-      if (data.type === 'payment') {
-        const paymentId = data.data.id;
+    const parts = Object.fromEntries(
+      (signature ?? '').split(',').map((part) => part.split('=').map((text) => text.trim())),
+    );
+    const requestPart = requestId ? `request-id:${requestId};` : '';
+    const expected = createHmac('sha256', secret)
+      .update(`id:${dataId};${requestPart}ts:${parts.ts};`)
+      .digest();
+    const received = Buffer.from(parts.v1 ?? '', 'hex');
+
+    if (
+      typeof dataId !== 'string' ||
+      !dataId ||
+      received.length !== expected.length ||
+      !timingSafeEqual(received, expected)
+    ) {
+      throw new UnauthorizedException('Assinatura inválida');
+    }
+  }
+
+  async processWebhook(notification: WebhookNotification) {
+    this.assertValidSignature(notification);
+
+    try {
+      this.logger.log(`Processing webhook: ${notification.type} ${notification.dataId}`);
+
+      if (notification.type === 'payment') {
+        const paymentId = notification.dataId;
 
         const payment = await this.getPayment(paymentId);
 

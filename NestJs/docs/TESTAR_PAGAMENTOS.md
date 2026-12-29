@@ -107,7 +107,18 @@ Este guia explica como testar o fluxo completo de pagamento com MercadoPago loca
 
 #### Opção B: Simular Webhook Manualmente (Mais Rápido)
 
-Se você não quer usar ngrok ou fazer o pagamento real, pode simular o webhook:
+Se você não quer usar ngrok ou fazer o pagamento real, pode simular o webhook.
+
+O webhook só é aceito com assinatura válida; sem ela, a resposta é 401. Gere o cabeçalho com o `MERCADOPAGO_WEBHOOK_SECRET` do seu `.env` e envie o mesmo ID em `?data.id=`:
+
+```bash
+ID=1234567890; TS=$(date +%s); SECRET='<sua assinatura secreta de teste>'
+V1=$(printf 'id:%s;ts:%s;' "$ID" "$TS" | openssl dgst -sha256 -hmac "$SECRET" | awk '{print $NF}')
+curl -X POST "http://localhost:3000/webhooks/mercadopago?data.id=$ID" \
+  -H "x-signature: ts=$TS,v1=$V1" -H 'Content-Type: application/json' -d '{"type":"payment"}'
+```
+
+Passo a passo:
 
 1. **Primeiro, anote o `externalReference`** do pagamento criado no Passo 2
 
