@@ -87,7 +87,7 @@ public class AuthService {
 
     @Transactional
     public MessageResponse confirmEmail(String token) {
-        log.info("Confirming email with token: {}", token);
+        log.info("Confirming email");
 
         User user = userRepository.findByEmailConfirmationToken(token)
                 .orElseThrow(() -> new BusinessException("Token de confirmação inválido"));

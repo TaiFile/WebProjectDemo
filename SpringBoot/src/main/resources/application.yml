@@ -96,6 +96,7 @@ logging:
   level:
     root: INFO
     com.demo: DEBUG
-    org.springframework.security: DEBUG
+    # em DEBUG, registra a URL inteira, inclusive o token de confirmação de email
+    org.springframework.security: INFO
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

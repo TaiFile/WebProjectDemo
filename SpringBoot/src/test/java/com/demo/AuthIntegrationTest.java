@@ -6,7 +6,10 @@ import com.jayway.jsonpath.JsonPath;
 import jakarta.mail.internet.MimeMessage;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.MediaType;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -27,6 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 // Sem @Transactional: o email só é enviado depois do commit.
+@ExtendWith(OutputCaptureExtension.class)
 class AuthIntegrationTest extends IntegrationTest {
 
     private static final String EMAIL = "cadastro@example.com";
@@ -41,7 +45,7 @@ class AuthIntegrationTest extends IntegrationTest {
     }
 
     @Test
-    void cadastroConfirmacaoELogin() throws Exception {
+    void cadastroConfirmacaoELogin(CapturedOutput output) throws Exception {
         CompletableFuture<Thread> mailThread = new CompletableFuture<>();
         when(mailSender.createMimeMessage()).thenReturn(mock(MimeMessage.class));
         doAnswer(call -> mailThread.complete(Thread.currentThread())).when(mailSender).send(any(MimeMessage.class));
@@ -55,8 +59,9 @@ class AuthIntegrationTest extends IntegrationTest {
         assertThat(user.getPassword()).isNotEqualTo("segredo12");
         login("segredo12").andExpect(status().isBadRequest());
 
-        mvc.perform(get("/auth/confirm-email").param("token", user.getEmailConfirmationToken()))
+        mvc.perform(get("/auth/confirm-email").queryParam("token", user.getEmailConfirmationToken()))
                 .andExpect(status().isOk());
+        assertThat(output).contains("Confirming email").doesNotContain(user.getEmailConfirmationToken());
         login("errada").andExpect(status().isBadRequest());
         String token = JsonPath.read(login("segredo12").andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString(), "$.accessToken");
