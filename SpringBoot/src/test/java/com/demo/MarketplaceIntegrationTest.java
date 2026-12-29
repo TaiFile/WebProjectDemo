@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
@@ -25,7 +26,6 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -109,10 +109,21 @@ class MarketplaceIntegrationTest extends IntegrationTest {
                 .andExpect(status().isOk()).andExpect(content().contentType(MediaType.IMAGE_PNG))
                 .andExpect(content().bytes(PNG));
 
+        String previousImage = products.findById(id).orElseThrow().getImagePath();
         sendImage(id, PNG, seller).andExpect(status().isOk());
-        try (var files = Files.list(uploads)) {
-            assertThat(files).as("a foto anterior é apagada").hasSize(1);
-        }
+        assertThat(uploads.resolve(previousImage)).doesNotExist();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"foto.png/x", "../../foto.png", "foto./../../x", "foto"})
+    void nomeDoArquivoNaoDecideOndeAFotoFica(String filename) throws Exception {
+        String id = product("Camisa", 10).getId();
+
+        mvc.perform(multipart(HttpMethod.PUT, "/products/" + id + "/image")
+                        .file(new MockMultipartFile("file", filename, "image/png", PNG)).with(as(seller)))
+                .andExpect(status().isOk());
+        String storedName = products.findById(id).orElseThrow().getImagePath();
+        assertThat(uploads.resolve(storedName)).isRegularFile().hasParentRaw(uploads);
     }
 
     @Test

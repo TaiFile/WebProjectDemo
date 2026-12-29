@@ -1,9 +1,11 @@
 package com.demo.infrastructure.storage;
 
+import com.demo.common.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -39,14 +41,12 @@ public class LocalStorageService implements StorageService {
     @Override
     public StoredFile upload(MultipartFile file) {
         try {
-            String originalFilename = file.getOriginalFilename();
-            String extension = "";
-            if (originalFilename != null && originalFilename.contains(".")) {
-                extension = originalFilename.substring(originalFilename.lastIndexOf("."));
+            String extension = StringUtils.getFilenameExtension(file.getOriginalFilename());
+            String storedName = UUID.randomUUID() + (extension == null ? "" : "." + extension);
+            Path targetLocation = this.uploadPath.resolve(storedName).normalize();
+            if (!targetLocation.startsWith(this.uploadPath)) {
+                throw new BusinessException("Nome de arquivo inválido");
             }
-
-            String storedName = UUID.randomUUID().toString() + extension;
-            Path targetLocation = this.uploadPath.resolve(storedName);
 
             Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
 
