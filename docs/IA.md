@@ -69,6 +69,8 @@ Confira a branch de novo antes de cada commit e push. Se estiver na `main`, não
 
 ## Antes de concluir
 
+O roteiro completo está na skill [pre-commit-validation](../.agents/skills/pre-commit-validation/SKILL.md). Em resumo:
+
 - Confirme que toda mudança que [exige teste](./TESTES.md#quando-criar-teste) tem um.
 - Rode as verificações listadas no guia do projeto, com a suíte de testes completa.
 - Informe o que foi verificado, o que falhou e o que não pôde ser executado.

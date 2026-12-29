@@ -14,8 +14,11 @@ Depois, conforme a tarefa:
 | Tarefa | Consulte |
 |---|---|
 | Entender uma regra de negócio ou achar onde algo fica | [docs/CONTEXTO.md](./docs/CONTEXTO.md) |
+| Escrever ou mover código no NestJS | [nestjs](./.agents/skills/nestjs/SKILL.md) |
+| Escrever ou mover código no Spring Boot | [spring-boot](./.agents/skills/spring-boot/SKILL.md) |
 | Criar ou alterar endpoint | [new-endpoint](./.agents/skills/new-endpoint/SKILL.md) |
 | Alterar banco, entidade ou migração | [database-change](./.agents/skills/database-change/SKILL.md) |
+| Validar antes de commit, push ou PR | [pre-commit-validation](./.agents/skills/pre-commit-validation/SKILL.md) |
 | Revisar PR, branch ou diff | [pr-review](./.agents/skills/pr-review/SKILL.md) |
 | Entender ou contrariar uma decisão técnica | [docs/decisoes/](./docs/decisoes/README.md) |
 
