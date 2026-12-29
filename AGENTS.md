@@ -9,4 +9,14 @@ Este arquivo é só a porta de entrada; as regras ficam nos docs. Antes de alter
    - `NestJs/`: [NestJs/docs/IA.md](./NestJs/docs/IA.md)
    - `SpringBoot/`: [SpringBoot/docs/IA.md](./SpringBoot/docs/IA.md)
 
+Depois, conforme a tarefa:
+
+| Tarefa | Consulte |
+|---|---|
+| Entender uma regra de negócio ou achar onde algo fica | [docs/CONTEXTO.md](./docs/CONTEXTO.md) |
+| Criar ou alterar endpoint | [new-endpoint](./.agents/skills/new-endpoint/SKILL.md) |
+| Alterar banco, entidade ou migração | [database-change](./.agents/skills/database-change/SKILL.md) |
+| Revisar PR, branch ou diff | [pr-review](./.agents/skills/pr-review/SKILL.md) |
+| Entender ou contrariar uma decisão técnica | [docs/decisoes/](./docs/decisoes/README.md) |
+
 Se houver conflito, o guia do projeto vale mais que as regras gerais, e um pedido explícito do usuário vale mais que ambos.
