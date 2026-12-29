@@ -1,0 +1,53 @@
+# Vetor, a loja
+
+Loja de tecnologia fictícia, em React e Vite, que usa a API do Spring Boot. O layout é inspirado no site da Apple; nome, ilustrações e textos são próprios.
+
+## Como rodar
+
+Com Node 24 ou mais novo, a partir da raiz do repositório:
+
+```bash
+cd SpringBoot
+docker-compose up -d postgres
+bash generate-keys.sh # só na primeira vez: rodar de novo troca as chaves
+FRONTEND_URL=http://localhost:5173 mvn spring-boot:run
+```
+
+Em outro terminal, com a API no ar:
+
+```bash
+cd Frontend
+npm install
+docker exec -i springboot-postgres psql -U demo_user -d demo_db < scripts/seed.sql
+npm run dev
+```
+
+Abra `http://localhost:5173`. O seed cria os produtos e duas contas locais, `loja@demo.local` e `cliente@demo.local`, com a senha `demo1234`. Use a segunda para comprar: ninguém compra o próprio produto.
+
+- Para pagar, a API precisa de um token de **teste** em `MERCADOPAGO_ACCESS_TOKEN`. Sem ele, o checkout mostra um erro.
+- Para confirmar contas novas, configure o email da API (`MAIL_*`).
+- API em outro endereço: `API_URL=http://localhost:3100 npm run dev`.
+
+## Estrutura
+
+| Pasta | O que fica nela |
+|---|---|
+| `src/app/` | Cabeçalho, rodapé e estrutura da página |
+| `src/features/<nome>/` | Telas e chamadas à API de cada assunto: `products`, `checkout` e `auth` |
+| `src/shared/` | O que mais de uma feature usa: cliente da API, sessão, formatação e componentes |
+| `public/produtos/` | Ilustrações dos produtos do seed |
+
+## Regras
+
+- Toda chamada à API passa por `src/shared/api.ts`.
+- O front nunca envia preço: quem decide é o servidor.
+- Esconder uma tela não protege nada. A permissão é da API.
+- Filtros e página da loja ficam na URL.
+- O Vite repassa `/api` para o backend, então não há CORS em desenvolvimento. Em produção, sirva os dois na mesma origem.
+
+## Validação
+
+```bash
+npm run build
+npm test
+```

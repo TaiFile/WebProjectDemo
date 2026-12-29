@@ -8,6 +8,7 @@ Este arquivo é só a porta de entrada; as regras ficam nos docs. Antes de alter
 4. O guia do projeto que você vai alterar:
    - `NestJs/`: [NestJs/docs/IA.md](./NestJs/docs/IA.md)
    - `SpringBoot/`: [SpringBoot/docs/IA.md](./SpringBoot/docs/IA.md)
+   - `Frontend/`: [Frontend/README.md](./Frontend/README.md)
 
 Depois, conforme a tarefa:
 

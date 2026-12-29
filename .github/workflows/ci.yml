@@ -33,6 +33,23 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
         continue-on-error: true
 
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
   springboot:
     name: SpringBoot
     runs-on: ubuntu-latest
