@@ -26,36 +26,24 @@ export interface ConfirmEmailData {
 export class UsersRepository {
   constructor(private prisma: PrismaService) {}
 
-  /**
-   * Criar novo usuário
-   */
   async create(data: CreateUserData): Promise<User> {
     return this.prisma.user.create({
       data,
     });
   }
 
-  /**
-   * Buscar usuário por ID da aplicação
-   */
   async findById(id: string): Promise<User | null> {
     return this.prisma.user.findUnique({
       where: { id },
     });
   }
 
-  /**
-   * Buscar usuário por email
-   */
   async findByEmail(email: string): Promise<User | null> {
     return this.prisma.user.findUnique({
       where: { email },
     });
   }
 
-  /**
-   * Buscar usuário por token de confirmação de email (válido)
-   */
   async findByEmailConfirmationToken(token: string): Promise<User | null> {
     return this.prisma.user.findFirst({
       where: {
@@ -67,18 +55,12 @@ export class UsersRepository {
     });
   }
 
-  /**
-   * Listar todos os usuários
-   */
   async findAll(): Promise<User[]> {
     return this.prisma.user.findMany({
       orderBy: { createdAt: 'desc' },
     });
   }
 
-  /**
-   * Atualizar usuário
-   */
   async update(id: string, data: UpdateUserData): Promise<User> {
     return this.prisma.user.update({
       where: { id },
@@ -86,9 +68,6 @@ export class UsersRepository {
     });
   }
 
-  /**
-   * Confirmar email do usuário
-   */
   async confirmEmail(id: string): Promise<User> {
     return this.prisma.user.update({
       where: { id },
@@ -100,18 +79,12 @@ export class UsersRepository {
     });
   }
 
-  /**
-   * Deletar usuário
-   */
   async delete(id: string): Promise<void> {
     await this.prisma.user.delete({
       where: { id },
     });
   }
 
-  /**
-   * Verificar se usuário existe
-   */
   async exists(id: string): Promise<boolean> {
     const user = await this.prisma.user.findUnique({
       where: { id },
@@ -119,9 +92,6 @@ export class UsersRepository {
     return !!user;
   }
 
-  /**
-   * Verificar se email já está cadastrado
-   */
   async emailExists(email: string): Promise<boolean> {
     const user = await this.prisma.user.findUnique({
       where: { email },

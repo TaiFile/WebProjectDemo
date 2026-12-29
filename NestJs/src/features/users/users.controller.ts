@@ -11,14 +11,6 @@ import { ZodValidationPipe } from '@common/pipes/zod-validation.pipe';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  /**
-   * Controller: Apenas recebe, valida e delega
-   *
-   * Responsabilidades:
-   * - Extrair usuário do token
-   * - Chamar service
-   * - Retornar resposta HTTP
-   */
   @Get('me')
   @HttpCode(200)
   async getProfile(@CurrentUser() user: UserPayload) {
@@ -26,18 +18,6 @@ export class UsersController {
     return userResponse;
   }
 
-  /**
-   * Controller: Apenas recebe, valida e delega
-   *
-   * Validação:
-   * - Pipe Zod valida o corpo da requisição
-   *
-   * Responsabilidades:
-   * - Extrair usuário do token
-   * - Validar dados de entrada
-   * - Chamar service
-   * - Retornar resposta HTTP
-   */
   @Patch('me')
   @HttpCode(200)
   async updateProfile(

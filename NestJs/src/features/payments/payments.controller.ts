@@ -42,7 +42,6 @@ export class PaymentsController {
     @Query('preference_id') preferenceId: string,
     @Res() res: Response,
   ) {
-    // Página HTML simples de sucesso
     const html = `
       <!DOCTYPE html>
       <html lang="pt-BR">

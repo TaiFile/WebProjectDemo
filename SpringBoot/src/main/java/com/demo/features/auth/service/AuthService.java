@@ -58,11 +58,9 @@ public class AuthService {
 
         user = userRepository.save(user);
 
-        // Enviar email de forma assíncrona após o commit
         String userEmail = user.getEmail();
         String token = emailConfirmationToken;
 
-        // Usando TransactionSynchronization para garantir que o email é enviado após o commit
         org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
             new org.springframework.transaction.support.TransactionSynchronization() {
                 @Override

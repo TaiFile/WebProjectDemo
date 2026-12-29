@@ -23,7 +23,7 @@ export class AuthService {
     }
     const hashedPassword = await bcrypt.hash(password, 10);
     const emailConfirmationToken = randomUUID();
-    const emailConfirmationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 horas
+    const emailConfirmationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
     const user = await this.usersRepository.create({
       email,
       name,

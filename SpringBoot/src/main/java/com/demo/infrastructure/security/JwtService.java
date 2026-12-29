@@ -24,7 +24,7 @@ public class JwtService {
 
     public String generateToken(String userId, String email, List<String> roles) {
         Instant now = Instant.now();
-        int expiresIn = 60 * 60 * 24 * 7; // 7 days
+        int expiresIn = 60 * 60 * 24 * 7;
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("web-project-demo")

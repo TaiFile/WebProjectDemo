@@ -41,27 +41,18 @@ export interface ListPaymentsResult {
 export class PaymentsRepository {
   constructor(private prisma: PrismaService) {}
 
-  /**
-   * Buscar pagamento por ID
-   */
   async findById(id: string): Promise<Payment | null> {
     return this.prisma.payment.findUnique({
       where: { id },
     });
   }
 
-  /**
-   * Buscar pagamento por ID da transação
-   */
   async findByMercadoPagoId(mercadoPagoId: string): Promise<Payment | null> {
     return this.prisma.payment.findUnique({
       where: { mercadoPagoId },
     });
   }
 
-  /**
-   * Listar pagamentos do usuário
-   */
   async findByUserId(userId: string): Promise<Payment[]> {
     return this.prisma.payment.findMany({
       where: { userId },
@@ -69,9 +60,6 @@ export class PaymentsRepository {
     });
   }
 
-  /**
-   * Listar pagamentos com filtros e paginação
-   */
   async findWithPagination(options: ListPaymentsOptions): Promise<ListPaymentsResult> {
     const { skip, take, userId, status } = options;
 
@@ -92,16 +80,10 @@ export class PaymentsRepository {
     return { items, total };
   }
 
-  /**
-   * Criar novo pagamento
-   */
   async create(data: CreatePaymentData): Promise<Payment> {
     return this.prisma.payment.create({ data: data as Prisma.PaymentUncheckedCreateInput });
   }
 
-  /**
-   * Atualizar pagamento
-   */
   async update(id: string, data: UpdatePaymentData): Promise<Payment> {
     return this.prisma.payment.update({
       where: { id },
@@ -109,9 +91,6 @@ export class PaymentsRepository {
     });
   }
 
-  /**
-   * Atualizar status do pagamento
-   */
   async updateStatus(id: string, status: $Enums.PaymentStatus): Promise<Payment> {
     return this.prisma.payment.update({
       where: { id },
@@ -119,9 +98,6 @@ export class PaymentsRepository {
     });
   }
 
-  /**
-   * Verificar se pagamento existe
-   */
   async exists(id: string): Promise<boolean> {
     const payment = await this.prisma.payment.findUnique({
       where: { id },
@@ -129,9 +105,6 @@ export class PaymentsRepository {
     return !!payment;
   }
 
-  /**
-   * Verificar se pagamento pertence ao usuário
-   */
   async belongsToUser(paymentId: string, userId: string): Promise<boolean> {
     const payment = await this.prisma.payment.findUnique({
       where: { id: paymentId },
@@ -139,9 +112,6 @@ export class PaymentsRepository {
     return payment?.userId === userId;
   }
 
-  /**
-   * Contar pagamentos aprovados do usuário
-   */
   async countApprovedByUser(userId: string): Promise<number> {
     return this.prisma.payment.count({
       where: {
