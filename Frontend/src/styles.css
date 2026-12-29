@@ -598,7 +598,7 @@ main {
   font-weight: 600;
 }
 
-.row-main span:not(.sr-only),
+.row-main span,
 .row-end span {
   color: var(--muted);
   font-size: 14px;

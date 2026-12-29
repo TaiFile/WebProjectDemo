@@ -61,11 +61,15 @@ export function SellPage() {
                 {money(product.price)}, {product.stock} em estoque
               </span>
             </div>
-            <button className="link" onClick={() => setEditing(product)}>
-              Editar<span className="sr-only"> {product.name}</span>
+            <button className="link" aria-label={`Editar ${product.name}`} onClick={() => setEditing(product)}>
+              Editar
             </button>
-            <button className="link link-danger" onClick={() => remove(product)}>
-              Excluir<span className="sr-only"> {product.name}</span>
+            <button
+              className="link link-danger"
+              aria-label={`Excluir ${product.name}`}
+              onClick={() => remove(product)}
+            >
+              Excluir
             </button>
           </li>
         ))}
