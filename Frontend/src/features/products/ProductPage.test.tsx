@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { Failure, mockApi, openApp, product } from '../../test/app';
+import { Failure, mockApi, openApp, pageOf, product } from '../../test/app';
 
 it('limita a quantidade ao estoque e a leva para a compra', async () => {
   mockApi({ 'GET /products/p1': product({ stock: 2 }) });
@@ -27,4 +27,19 @@ it('explica quando o produto não existe', async () => {
   mockApi({ 'GET /products/p1': new Failure(404, 'Produto não encontrado') });
   openApp('/produto/p1');
   expect((await screen.findByRole('alert')).textContent).toContain('Produto não encontrado');
+});
+
+it('abre com os dados da loja enquanto busca os atuais', async () => {
+  let answer = (_: unknown) => {};
+  mockApi({
+    'GET /products': pageOf([product()]),
+    'GET /products/p1': () => new Promise((resolve) => (answer = resolve)),
+  });
+  const { user } = openApp('/loja');
+  await user.click(await screen.findByRole('link', { name: /Lâmina 14/ }));
+
+  expect(await screen.findByRole('button', { name: 'Aumentar' })).toBeTruthy();
+  expect(screen.queryByText('Carregando…')).toBeNull();
+  answer(product({ stock: 0 }));
+  expect(await screen.findByText('Esgotado no momento.')).toBeTruthy();
 });

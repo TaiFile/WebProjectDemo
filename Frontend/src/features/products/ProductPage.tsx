@@ -1,14 +1,17 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import { money } from '../../shared/format';
 import { Loading, Problem, useTitle } from '../../shared/ui';
 import { useLoad } from '../../shared/useLoad';
+import { Lens } from './Lens';
 import { ProductImage } from './ProductImage';
-import { getProduct, splitDescription } from './products';
+import { getProduct, type Product, splitDescription } from './products';
 
 export function ProductPage() {
   const { id = '' } = useParams();
-  const { data: product, error, reload } = useLoad(() => getProduct(id), id);
+  const preview: Product | undefined = useLocation().state?.product;
+  const { data, error, reload } = useLoad(() => getProduct(id), id);
+  const product = [data, preview].find((candidate) => candidate?.id === id);
   const [quantity, setQuantity] = useState(1);
   useTitle(product?.name);
 
@@ -34,7 +37,9 @@ export function ProductPage() {
       </div>
       <div className="product">
         <div className="product-image">
-          <ProductImage product={product} eager />
+          <Lens src={product.imageUrl}>
+            <ProductImage product={product} eager />
+          </Lens>
         </div>
         <div className="product-info">
           <h1>{product.name}</h1>

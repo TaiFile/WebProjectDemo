@@ -47,6 +47,22 @@ Abra `http://localhost:5173`. O seed cria os produtos e duas contas locais, `loj
 - Filtros e página da loja ficam na URL.
 - O Vite repassa `/api` para o backend, então não há CORS em desenvolvimento. Em produção, sirva os dois na mesma origem.
 
+## Página nova: bonita e com movimento
+
+Toda página inteira nasce com um cuidado visual pensado para quem usa, incluindo animação. Ela deve ser agradável, nunca exagerada.
+
+1. **Escolha um momento marcante**, ligado ao assunto da página. Na loja, a foto do cartão vira a foto do produto. O resto da página fica discreto.
+2. **Dê um motivo a cada animação**: mostrar de onde algo veio, confirmar uma ação ou guiar o olhar. Sem motivo, tire.
+3. **Seja breve**: até 0,3s em resposta a uma ação e até 0,9s na abertura da página, que acontece uma vez.
+4. **Não faça a pessoa esperar**: conteúdo e botões funcionam durante a animação.
+5. **Respeite quem prefere menos movimento** (`prefers-reduced-motion`): sem deslocamento nem escala.
+
+É exagero: animar todas as seções, movimento que não para, partículas, brilhos, texto que se digita sozinho e elemento que quica.
+
+O [Magic UI](https://magicui.design) é a referência de ideias. Os componentes dele pedem Tailwind e `motion`, que o projeto não usa: adapte a ideia em CSS. Já vieram de lá a abertura desfocada (Blur Fade) e a lupa da foto (Lens).
+
+Como fazer: [new-component](../.agents/skills/new-component/SKILL.md).
+
 ## Validação
 
 ```bash

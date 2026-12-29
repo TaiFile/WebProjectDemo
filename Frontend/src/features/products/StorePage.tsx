@@ -102,7 +102,7 @@ export function StorePage() {
         <ul className="cards" aria-busy={loading}>
           {data.products.map((product) => (
             <li key={product.id}>
-              <Link className="card" to={`/produto/${product.id}`}>
+              <Link className="card" to={`/produto/${product.id}`} state={{ product }} viewTransition>
                 <h2>{product.name}</h2>
                 <p>{splitDescription(product.description).tagline}</p>
                 <p className="price">{product.stock > 0 ? money(product.price) : 'Esgotado'}</p>

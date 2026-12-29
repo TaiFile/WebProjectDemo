@@ -21,7 +21,7 @@ export function Problem({ error, onRetry }: { error: Error; onRetry?: () => void
 
 export function Loading() {
   return (
-    <p className="notice" role="status">
+    <p className="notice loading" role="status">
       Carregando…
     </p>
   );

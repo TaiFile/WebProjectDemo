@@ -128,6 +128,10 @@ export function ConfirmEmailPage() {
   if (done) {
     return (
       <div className="notice" role="status">
+        <svg className="check" viewBox="0 0 52 52" width="72" height="72" aria-hidden="true">
+          <circle cx="26" cy="26" r="24" pathLength="1" />
+          <path d="M15 27l8 8 15-17" pathLength="1" />
+        </svg>
         <h1>Email confirmado</h1>
         <Link className="pill" to="/entrar">
           Entrar

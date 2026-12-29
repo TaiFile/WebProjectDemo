@@ -44,7 +44,13 @@ function Tile({ product, index }: { product: Product; index: number }) {
         <h2>{product.name}</h2>
         <p>{splitDescription(product.description).tagline}</p>
         <div className="actions">
-          <Link className="pill" to={`/produto/${product.id}`} aria-label={`Saiba mais sobre ${product.name}`}>
+          <Link
+            className="pill"
+            to={`/produto/${product.id}`}
+            state={{ product }}
+            viewTransition
+            aria-label={`Saiba mais sobre ${product.name}`}
+          >
             Saiba mais
           </Link>
           {product.stock > 0 && (
