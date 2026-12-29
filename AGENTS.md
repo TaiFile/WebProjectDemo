@@ -18,6 +18,7 @@ Depois, conforme a tarefa:
 | Escrever ou mover código no Spring Boot | [spring-boot](./.agents/skills/spring-boot/SKILL.md) |
 | Criar ou alterar endpoint | [new-endpoint](./.agents/skills/new-endpoint/SKILL.md) |
 | Alterar banco, entidade ou migração | [database-change](./.agents/skills/database-change/SKILL.md) |
+| Investigar bug, erro ou teste falhando | [diagnosing-bugs](./.agents/skills/diagnosing-bugs/SKILL.md) |
 | Validar antes de commit, push ou PR | [pre-commit-validation](./.agents/skills/pre-commit-validation/SKILL.md) |
 | Revisar PR, branch ou diff | [pr-review](./.agents/skills/pr-review/SKILL.md) |
 | Entender ou contrariar uma decisão técnica | [docs/decisoes/](./docs/decisoes/README.md) |
