@@ -99,8 +99,8 @@ java -jar target/*.jar
 ### Auth
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| POST | `/api/auth/register` | Registrar usuário |
-| POST | `/api/auth/login` | Login |
+| POST | `/api/auth/register` | Registrar usuário (limite de 10 por minuto por IP) |
+| POST | `/api/auth/login` | Login (limite de 10 por minuto por IP) |
 | GET | `/api/auth/confirm-email` | Confirmar email |
 
 ### Users
