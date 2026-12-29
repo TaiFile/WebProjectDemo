@@ -2,6 +2,15 @@
 
 Complementa as [regras gerais](./REGRAS_GERAIS.md), que também valem para a IA.
 
+## Objetivo do projeto
+
+Este backend é um projeto de estudo. O foco é a estrutura: como o código se organiza e como ele evolui.
+
+- Priorize arquitetura, separação de responsabilidades e clareza. Ao propor uma mudança, explique o efeito dela na estrutura.
+- Não é preciso simular nem executar transações reais. Para pagamentos e outros serviços externos, bastam testes com respostas simuladas.
+- Não trate como pendência a falta de validação com um serviço real. Diga que foi testado com simulação e siga.
+- As demais regras, inclusive as de segurança e de testes, continuam valendo: fazem parte da estrutura em estudo.
+
 ## Primeiro passo: a branch
 
 Antes de editar qualquer arquivo:
