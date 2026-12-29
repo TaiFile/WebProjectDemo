@@ -17,6 +17,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -30,6 +31,9 @@ import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -100,6 +104,17 @@ class ApiRegressionIntegrationTest extends IntegrationTest {
     void webhookFalhaQuandoMercadoPagoEstaForaDoAr() throws Exception {
         when(mercadoPago.getPayment("123")).thenThrow(new RuntimeException("fora do ar"));
         webhook().andExpect(status().isInternalServerError());
+    }
+
+    @Test
+    void webhookComAssinaturaInvalidaNaoConsultaPagamento() throws Exception {
+        doThrow(new BadCredentialsException("Assinatura inválida"))
+                .when(mercadoPago).validateWebhookSignature("ts=1,v1=a", "req-1", "123");
+
+        mvc.perform(json(post("/webhooks/mercadopago?data.id=123"), "{\"type\":\"payment\"}")
+                        .header("x-signature", "ts=1,v1=a").header("x-request-id", "req-1"))
+                .andExpect(status().isUnauthorized());
+        verify(mercadoPago, never()).getPayment(any());
     }
 
     @Test
@@ -236,7 +251,7 @@ class ApiRegressionIntegrationTest extends IntegrationTest {
     }
 
     private ResultActions webhook() throws Exception {
-        return mvc.perform(json(post("/webhooks/mercadopago"), "{\"type\":\"payment\",\"data\":{\"id\":\"123\"}}"));
+        return mvc.perform(json(post("/webhooks/mercadopago?data.id=123"), "{\"type\":\"payment\",\"data\":{\"id\":\"999\"}}"));
     }
 
     private void flush() {

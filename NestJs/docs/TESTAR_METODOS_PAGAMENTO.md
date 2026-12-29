@@ -215,6 +215,9 @@ Em ambiente de teste, o PIX não processa pagamentos reais. Você tem 3 opções
 4. Clique em "Aprovar manualmente"
 
 **Opção B: Usar Webhook Simulado**
+
+A requisição precisa de `?data.id=` e do cabeçalho `x-signature`: veja [como assinar](./TESTAR_PAGAMENTOS.md#opção-b-simular-webhook-manualmente-mais-rápido).
+
 ```bash
 POST http://localhost:3000/webhooks/mercadopago
 Content-Type: application/json
@@ -280,6 +283,9 @@ Em ambiente de teste, boletos não podem ser pagos em bancos reais:
 5. Webhook notifica sua API automaticamente
 
 **Opção B: Usar Webhook Simulado**
+
+A requisição precisa de `?data.id=` e do cabeçalho `x-signature`: veja [como assinar](./TESTAR_PAGAMENTOS.md#opção-b-simular-webhook-manualmente-mais-rápido).
+
 ```bash
 POST http://localhost:3000/webhooks/mercadopago
 Content-Type: application/json
@@ -388,6 +394,9 @@ ngrok http 3000
 ```
 
 **Solução B: Simular webhook manualmente**
+
+A requisição precisa de `?data.id=` e do cabeçalho `x-signature`: veja [como assinar](./TESTAR_PAGAMENTOS.md#opção-b-simular-webhook-manualmente-mais-rápido).
+
 ```bash
 POST http://localhost:3000/webhooks/mercadopago
 Content-Type: application/json

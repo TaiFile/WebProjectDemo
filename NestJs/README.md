@@ -126,6 +126,7 @@ npm run start:dev
 1. Criar conta em [MercadoPago Developers](https://www.mercadopago.com.br/developers)
 2. Copiar Access Token de TESTE
 3. Adicionar no `.env`: `MERCADOPAGO_ACCESS_TOKEN=TEST-...`
+4. Em Suas integrações > Webhooks, copiar a assinatura secreta para `MERCADOPAGO_WEBHOOK_SECRET`. Sem ela, todo webhook é recusado com 401
 
 ## 🌍 Variáveis de Ambiente
 
@@ -139,6 +140,7 @@ JWT_EXPIRES_IN=24h
 
 # MercadoPago
 MERCADOPAGO_ACCESS_TOKEN=TEST-1234567890-012345-abc...
+MERCADOPAGO_WEBHOOK_SECRET=sua-assinatura-secreta
 
 # Google Maps API
 GOOGLE_MAPS_API_KEY=AIzaSyB...

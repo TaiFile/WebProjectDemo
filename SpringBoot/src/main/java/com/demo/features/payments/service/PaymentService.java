@@ -18,7 +18,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @Service
@@ -87,14 +86,11 @@ public class PaymentService {
     }
 
     @Transactional
-    public void processWebhook(Map<String, Object> data) {
-        String type = (String) data.get("type");
+    public void processWebhook(Object type, String paymentId, String signature, String requestId) {
+        mercadoPagoService.validateWebhookSignature(signature, requestId, paymentId);
+        log.info("MercadoPago webhook received: {} {}", type, paymentId);
 
         if ("payment".equals(type)) {
-            @SuppressWarnings("unchecked")
-            Map<String, Object> paymentData = (Map<String, Object>) data.get("data");
-            String paymentId = String.valueOf(paymentData.get("id"));
-
             if (paymentId.contains("-")) {
                 log.info("Mock payment ID detected: {}", paymentId);
                 return;

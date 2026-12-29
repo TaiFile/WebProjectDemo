@@ -69,6 +69,7 @@ app:
 
   mercadopago:
     access-token: ${MERCADOPAGO_ACCESS_TOKEN:}
+    webhook-secret: ${MERCADOPAGO_WEBHOOK_SECRET:}
 
   google-maps:
     api-key: ${GOOGLE_MAPS_API_KEY:}

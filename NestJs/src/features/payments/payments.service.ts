@@ -1,6 +1,9 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@infrastructure/database/prisma.service';
-import { MercadoPagoService } from '@infrastructure/payments/mercadopago.service';
+import {
+  MercadoPagoService,
+  WebhookNotification,
+} from '@infrastructure/payments/mercadopago.service';
 import { CreatePreferenceDto } from './dtos/create-preference.dto';
 import { PaymentStatus } from '@prisma/client';
 
@@ -41,8 +44,8 @@ export class PaymentsService {
     };
   }
 
-  async processWebhook(webhookData: any) {
-    const processedData = await this.mercadoPagoService.processWebhook(webhookData);
+  async processWebhook(notification: WebhookNotification) {
+    const processedData = await this.mercadoPagoService.processWebhook(notification);
 
     if (!processedData) {
       this.logger.warn('Webhook not processed - unknown type');
