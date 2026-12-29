@@ -2,12 +2,16 @@ package com.demo.features.payments.service;
 
 import com.demo.features.payments.repository.PaymentRepository;
 
+import com.demo.common.exception.BusinessException;
 import com.demo.common.exception.ResourceNotFoundException;
+import com.demo.features.payments.dto.CheckoutRequest;
 import com.demo.features.payments.dto.CreatePreferenceRequest;
 import com.demo.features.payments.dto.PaymentResponse;
 import com.demo.features.payments.dto.PreferenceResponse;
 import com.demo.domain.User;
 import com.demo.domain.Payment;
+import com.demo.domain.Product;
+import com.demo.features.products.repository.ProductRepository;
 import com.demo.features.users.repository.UserRepository;
 import com.demo.infrastructure.payments.MercadoPagoService;
 import com.demo.infrastructure.payments.MercadoPagoService.PreferenceResult;
@@ -26,7 +30,26 @@ public class PaymentService {
 
     private final PaymentRepository paymentRepository;
     private final UserRepository userRepository;
+    private final ProductRepository productRepository;
     private final MercadoPagoService mercadoPagoService;
+
+    // shortcut: confere o estoque, mas não o reserva nem o baixa; para isso, o pagamento precisa guardar o produto.
+    @Transactional
+    public PreferenceResponse checkout(String userId, CheckoutRequest request) {
+        Product product = productRepository.findByIdAndActiveTrue(request.productId())
+                .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado"));
+
+        if (product.getCreatedBy().getId().equals(userId)) {
+            throw new BusinessException("Você não pode comprar o próprio produto");
+        }
+
+        if (product.getStock() < request.quantity()) {
+            throw new BusinessException("Estoque insuficiente");
+        }
+
+        return createPreference(userId, new CreatePreferenceRequest(
+                product.getName(), null, request.quantity(), product.getPrice(), null, null));
+    }
 
     @Transactional
     public PreferenceResponse createPreference(String userId, CreatePreferenceRequest request) {
