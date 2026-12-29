@@ -50,6 +50,42 @@ jobs:
       - run: npm run build
       - run: npm test
 
+  e2e:
+    name: Frontend no navegador
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: demo_db
+          POSTGRES_USER: demo_user
+          POSTGRES_PASSWORD: demo_pass
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U demo_user -d demo_db" --health-interval 2s --health-retries 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - run: bash generate-keys.sh && mvn -B -DskipTests package
+        working-directory: SpringBoot
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: Frontend
+      - name: Subir a API e aplicar o seed
+        run: |
+          java -jar SpringBoot/target/web-project-demo-1.0.0.jar > api.log 2>&1 &
+          timeout 90 bash -c 'until curl -sf localhost:3000/api/health; do sleep 1; done' || { cat api.log; exit 1; }
+          PGPASSWORD=demo_pass psql -v ON_ERROR_STOP=1 -h localhost -U demo_user -d demo_db < Frontend/scripts/seed.sql
+      - run: npm run test:e2e
+        working-directory: Frontend
+
   springboot:
     name: SpringBoot
     runs-on: ubuntu-latest

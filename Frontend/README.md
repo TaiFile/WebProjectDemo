@@ -32,8 +32,10 @@ Abra `http://localhost:5173`. O seed cria os produtos e duas contas locais, `loj
 
 | Pasta | O que fica nela |
 |---|---|
-| `src/app/` | Cabeçalho, rodapé e estrutura da página |
+| `src/app/` | Rotas, cabeçalho e rodapé |
 | `src/features/<nome>/` | Telas e chamadas à API de cada assunto: `products`, `checkout` e `auth` |
+| `src/test/` | Simulação da API e dados para os testes de tela |
+| `e2e/` | Testes no navegador, com a API real |
 | `src/shared/` | O que mais de uma feature usa: cliente da API, sessão, formatação e componentes |
 | `public/produtos/` | Ilustrações dos produtos do seed |
 
@@ -51,3 +53,12 @@ Abra `http://localhost:5173`. O seed cria os produtos e duas contas locais, `loj
 npm run build
 npm test
 ```
+
+Mudou login, compra, cadastro de produto, upload ou layout? Rode também os testes no navegador, com a API no ar e o seed aplicado:
+
+```bash
+npx playwright install chromium # só na primeira vez
+npm run test:e2e
+```
+
+Como escrever testes: [component-testing](../.agents/skills/component-testing/SKILL.md).

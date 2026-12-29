@@ -24,6 +24,7 @@ git diff HEAD
 |---|---|
 | `NestJs/` (código, dependências ou configuração) | "Verificação" em `NestJs/docs/IA.md` |
 | `SpringBoot/` (código, dependências ou configuração) | "Verificação" em `SpringBoot/docs/IA.md` |
+| `Frontend/` | "Validação" em `Frontend/README.md` |
 | `SpringBoot/Dockerfile` | `docker build SpringBoot` |
 | `.claude/` ou `.agents/` | confira se o JSON é válido, execute o hook alterado e abra os caminhos citados |
 | Só documentação | confira links, comandos e nomes citados; não precisa das suítes |
@@ -33,6 +34,8 @@ Durante o trabalho, rode só os testes afetados. Antes do commit, a suíte intei
 Se algo falhar, descubra a causa. Falha que já existia na `main` ou que vem do ambiente precisa ser demonstrada, não suposta. Casos conhecidos:
 
 - `ApplicationTests` falha ao carregar o contexto: faltam as chaves em `SpringBoot/src/main/resources/certs/`. É comum em worktree novo. Veja o guia do projeto.
+- Playwright com 429 no login: passou do limite de 10 por minuto. Espere um minuto.
+- Playwright sem produtos na tela: API parada ou banco sem o seed.
 - Erro do Testcontainers: o Docker está parado.
 - Erro de versão ou de tipos do Prisma: `node_modules` antigo. Rode `npm ci` e `npx prisma generate`.
 

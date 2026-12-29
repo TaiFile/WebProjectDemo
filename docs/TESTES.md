@@ -1,6 +1,6 @@
 # Testes
 
-Vale para pessoas e para IA. Os comandos e padrões de cada stack estão no guia do projeto: [NestJS](../NestJs/docs/IA.md#testes) e [Spring Boot](../SpringBoot/docs/IA.md#testes).
+Vale para pessoas e para IA. Os comandos e padrões de cada stack estão no guia do projeto: [NestJS](../NestJs/docs/IA.md#testes), [Spring Boot](../SpringBoot/docs/IA.md#testes) e [front](../.agents/skills/component-testing/SKILL.md).
 
 ## Quando criar teste
 
@@ -10,6 +10,7 @@ Vale para pessoas e para IA. Os comandos e padrões de cada stack estão no guia
 | Regra de negócio nova ou alterada | Obrigatório: caso de sucesso e casos de erro |
 | Autenticação, permissão, pagamento ou dado pessoal | Obrigatório, incluindo a tentativa de acesso indevido |
 | Rota nova ou contrato alterado | Obrigatório: status, corpo da resposta e entrada inválida |
+| Tela nova ou alterada | Obrigatório se há comportamento: sucesso, vazio, falha da API e o que é enviado |
 | Query ou migração | Obrigatório no Spring Boot, com banco real; no NestJS, descreva no PR como testou |
 | Refatoração | Os testes existentes devem continuar passando. Se não houver, crie antes de refatorar |
 | Documentação, texto, formatação ou código sem lógica | Não precisa |
@@ -22,6 +23,8 @@ Use o mais simples que pegaria o erro:
 
 - **Unitário**: regra de negócio no service, com as dependências simuladas.
 - **Integração**: rotas, validação, permissões e banco.
+- **Tela**: o que a pessoa vê e faz, com a API simulada.
+- **Navegador**: só os fluxos principais, com a API real.
 
 ## Como escrever
 

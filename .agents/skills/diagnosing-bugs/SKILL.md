@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Use diante de bug, erro 500, status inesperado, teste falhando ou intermitente, build ou CI quebrados, aplicação que não sobe ou dado errado no banco, no NestJS ou no Spring Boot, antes de propor qualquer correção.
+description: Use diante de bug, erro 500, status inesperado, teste falhando ou intermitente, build ou CI quebrados, aplicação que não sobe ou dado errado no banco, no NestJS, no Spring Boot ou no front, antes de propor qualquer correção.
 ---
 
 # Diagnosticar bugs
@@ -18,6 +18,8 @@ Só corrija depois de conseguir explicar a causa: qual entrada ou estado, em qua
 | Regra no service | `products.service.spec.ts` | `MercadoPagoServiceTest` |
 | Rota, validação, permissão | `payments.controller.spec.ts` | `ApiRegressionIntegrationTest` |
 | Banco | não há teste com banco real: reproduza com a aplicação no ar | `IntegrationTest`, com PostgreSQL real |
+
+No front, use a skill `component-testing`. Veja na aba de rede se o erro é da tela ou da resposta da API.
 
 Não conseguiu reproduzir? Diga isso e levante mais dados. Não corrija no palpite.
 

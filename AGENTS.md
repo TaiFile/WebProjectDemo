@@ -17,6 +17,11 @@ Depois, conforme a tarefa:
 | Entender uma regra de negócio ou achar onde algo fica | [docs/CONTEXTO.md](./docs/CONTEXTO.md) |
 | Escrever ou mover código no NestJS | [nestjs](./.agents/skills/nestjs/SKILL.md) |
 | Escrever ou mover código no Spring Boot | [spring-boot](./.agents/skills/spring-boot/SKILL.md) |
+| Escrever ou mover código no front | [react](./.agents/skills/react/SKILL.md) |
+| Buscar dados, filtrar ou paginar no front | [query-hooks](./.agents/skills/query-hooks/SKILL.md) |
+| Formulário, envio, exclusão ou upload no front | [mutation-services](./.agents/skills/mutation-services/SKILL.md) |
+| Criar ou restilizar componente ou tela | [new-component](./.agents/skills/new-component/SKILL.md) |
+| Testar o front | [component-testing](./.agents/skills/component-testing/SKILL.md) |
 | Criar ou alterar endpoint | [new-endpoint](./.agents/skills/new-endpoint/SKILL.md) |
 | Alterar banco, entidade ou migração | [database-change](./.agents/skills/database-change/SKILL.md) |
 | Investigar bug, erro ou teste falhando | [diagnosing-bugs](./.agents/skills/diagnosing-bugs/SKILL.md) |
