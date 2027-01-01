@@ -5038,10 +5038,10 @@ jws@^4.0.1:
     jwa "^2.0.1"
     safe-buffer "^5.0.1"
 
-keycloak-connect@^23.0.3:
-  version "23.0.7"
-  resolved "https://registry.npmjs.org/keycloak-connect/-/keycloak-connect-23.0.7.tgz"
-  integrity sha512-7Coz2m/ar3QPYIPRhTr+sAuJB0BQn4r0vw+vsStRj0LpMVn2Uokgb2ufb9+OnTMIR3kjFLjQEJO3rtxBQJWSPA==
+keycloak-connect@^26.1.1:
+  version "26.1.1"
+  resolved "https://registry.yarnpkg.com/keycloak-connect/-/keycloak-connect-26.1.1.tgz#27fb15a21ce7e63ea0d9842be019b65517a11eda"
+  integrity sha512-2wvNJXldB9Em+mp6liJ+AnftcJovFEvNhUgv3hblNDmVihBoBqn4zFlwLIN41lo0H8CicB2T86xZ5U2MiQ9FFA==
   dependencies:
     jwk-to-pem "^2.0.0"
   optionalDependencies:
