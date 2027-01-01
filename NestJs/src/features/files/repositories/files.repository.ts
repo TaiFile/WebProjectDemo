@@ -28,18 +28,12 @@ export interface ListFilesResult {
 export class FilesRepository {
   constructor(private prisma: PrismaService) {}
 
-  /**
-   * Buscar arquivo por ID
-   */
   async findById(id: string): Promise<File | null> {
     return this.prisma.file.findUnique({
       where: { id },
     });
   }
 
-  /**
-   * Listar arquivos do usuário
-   */
   async findByUserId(userId: string): Promise<File[]> {
     return this.prisma.file.findMany({
       where: { uploadedById: userId },
@@ -47,9 +41,6 @@ export class FilesRepository {
     });
   }
 
-  /**
-   * Listar arquivos com paginação
-   */
   async findWithPagination(options: ListFilesOptions): Promise<ListFilesResult> {
     const { skip, take, userId } = options;
 
@@ -68,34 +59,22 @@ export class FilesRepository {
     return { items, total };
   }
 
-  /**
-   * Criar novo arquivo
-   */
   async create(data: CreateFileData): Promise<File> {
     return this.prisma.file.create({ data: data as Prisma.FileUncheckedCreateInput });
   }
 
-  /**
-   * Deletar arquivo
-   */
   async delete(id: string): Promise<void> {
     await this.prisma.file.delete({
       where: { id },
     });
   }
 
-  /**
-   * Deletar arquivo e retornar dados para limpeza
-   */
   async deleteAndReturn(id: string): Promise<File | null> {
     return this.prisma.file.delete({
       where: { id },
     });
   }
 
-  /**
-   * Verificar se arquivo existe
-   */
   async exists(id: string): Promise<boolean> {
     const file = await this.prisma.file.findUnique({
       where: { id },
@@ -103,9 +82,6 @@ export class FilesRepository {
     return !!file;
   }
 
-  /**
-   * Verificar se arquivo pertence ao usuário
-   */
   async belongsToUser(fileId: string, userId: string): Promise<boolean> {
     const file = await this.prisma.file.findUnique({
       where: { id: fileId },

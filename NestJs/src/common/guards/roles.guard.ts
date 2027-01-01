@@ -24,8 +24,6 @@ export class RolesGuard implements CanActivate {
       throw new ForbiddenException('User not authenticated');
     }
 
-    // TODO: Implementar verificação de roles
-    // Será necessário adicionar role ao User model e incluir no JWT
     throw new ForbiddenException('Roles ainda não implementadas - TODO');
   }
 }

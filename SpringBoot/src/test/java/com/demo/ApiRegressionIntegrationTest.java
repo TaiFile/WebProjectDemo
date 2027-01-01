@@ -65,8 +65,6 @@ class ApiRegressionIntegrationTest extends IntegrationTest {
         other = newUser("outro@example.com");
     }
 
-    // --- Pagamentos ---
-
     @Test
     void criaPagamentoSemDescricaoEDevolveOsDadosReais() throws Exception {
         String id = createPayment();
@@ -136,8 +134,6 @@ class ApiRegressionIntegrationTest extends IntegrationTest {
                 .andExpect(content().string(not(containsString("<script>"))));
     }
 
-    // --- Produtos ---
-
     @Test
     void somenteDonoOuAdminAlteraProduto() throws Exception {
         String url = "/products/" + createProduct();
@@ -157,8 +153,6 @@ class ApiRegressionIntegrationTest extends IntegrationTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.limit").value(100));
     }
 
-    // --- Arquivos ---
-
     @Test
     void uploadEDownloadComAcento() throws Exception {
         MockMultipartFile file = new MockMultipartFile("file", "relatório.txt", "text/plain", "oi".getBytes());
@@ -175,16 +169,12 @@ class ApiRegressionIntegrationTest extends IntegrationTest {
         mvc.perform(delete(url).with(as(owner))).andExpect(status().isNoContent());
     }
 
-    // --- Usuários ---
-
     @Test
     void naoExpoeOutroUsuario() throws Exception {
         mvc.perform(get("/users/" + owner).with(as(other))).andExpect(status().isForbidden());
         mvc.perform(get("/users/" + owner).with(as(owner))).andExpect(status().isOk());
         mvc.perform(get("/users/" + owner).with(admin())).andExpect(status().isOk());
     }
-
-    // --- Endereços ---
 
     @Test
     void enderecoDevolveRotuloEGeocodificacao() throws Exception {
@@ -197,8 +187,6 @@ class ApiRegressionIntegrationTest extends IntegrationTest {
                 .andExpect(jsonPath("$.placeId").value("place"))
                 .andExpect(jsonPath("$.formattedAddress").value("Rua A, 1"));
     }
-
-    // --- Erros e documentação ---
 
     @Test
     void errosDoClienteNaoViram500() throws Exception {

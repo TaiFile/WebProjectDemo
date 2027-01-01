@@ -3,21 +3,6 @@ import { ConfigService } from '@nestjs/config';
 import * as nodemailer from 'nodemailer';
 import { Transporter } from 'nodemailer';
 
-/**
- * Serviço de email usando Nodemailer
- *
- * Suporta:
- * - SMTP (Gmail, Outlook, etc)
- * - Ethereal (para testes)
- * - Qualquer provedor SMTP
- *
- * Configurar no .env:
- * - MAIL_HOST (ex: smtp.gmail.com)
- * - MAIL_PORT (ex: 587)
- * - MAIL_USER (seu email)
- * - MAIL_PASSWORD (senha de app)
- * - MAIL_FROM (email de envio)
- */
 @Injectable()
 export class MailService implements OnModuleInit {
   private readonly logger = new Logger(MailService.name);
@@ -29,10 +14,6 @@ export class MailService implements OnModuleInit {
     await this.createTransporter();
   }
 
-  /**
-   * Cria o transporter do Nodemailer
-   * Se não houver configuração, usa Ethereal (fake SMTP para testes)
-   */
   private async createTransporter(): Promise<void> {
     const host = this.configService.get<string>('MAIL_HOST');
     const port = Number(this.configService.get<string>('MAIL_PORT')) || 587;
@@ -44,12 +25,11 @@ export class MailService implements OnModuleInit {
       this.transporter = nodemailer.createTransport({
         host,
         port,
-        secure: port === 465, // true para 465, false para outras portas
+        secure: port === 465,
         auth: {
           user,
           pass,
         },
-        // Em desenvolvimento, ignorar erros de certificado SSL
         tls: isDev ? { rejectUnauthorized: false } : undefined,
       });
 
@@ -58,7 +38,6 @@ export class MailService implements OnModuleInit {
         this.logger.warn('📧 TLS certificate verification disabled (dev mode)');
       }
     } else {
-      // Usar Ethereal para testes (fake SMTP)
       const testAccount = await nodemailer.createTestAccount();
 
       this.transporter = nodemailer.createTransport({

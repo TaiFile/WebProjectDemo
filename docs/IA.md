@@ -49,6 +49,10 @@ Confira a branch de novo antes de cada commit e push. Se estiver na `main`, não
 - Faça a menor mudança que resolve o pedido por completo. Não refatore nem reformate código fora do escopo.
 - Encontrou outro problema? Relate, sem corrigir junto.
 - Crie os testes necessários junto com a mudança, sem esperar que peçam, seguindo o [guia de testes](./TESTES.md).
+- Não escreva comentários no código, salvo os essenciais: os que evitam um erro que o próprio código não deixa ver, como uma restrição de segurança, o comportamento inesperado de um serviço externo ou um limite conhecido (`shortcut:`).
+  - Antes de comentar, tente um nome melhor ou uma função menor.
+  - Não descreva o que o código faz, não separe seções com títulos e não deixe código comentado.
+  - Ao alterar um trecho, apague os comentários que não passam nesse critério.
 - Corrija a causa, não o sintoma. Não desative teste, lint ou validação para fazer algo passar.
 - Mudou comportamento, rota ou variável de ambiente? Atualize a documentação no mesmo PR.
 

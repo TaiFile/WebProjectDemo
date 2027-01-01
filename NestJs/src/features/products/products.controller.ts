@@ -24,13 +24,6 @@ import { UserPayload } from '@features/auth/strategies/jwt.strategy';
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
-  /**
-   * Controller: Apenas recebe, valida e delega
-   *
-   * - Validação de entrada via Zod Pipe
-   * - Delega para service
-   * - Retorna resposta HTTP
-   */
   @Post()
   @HttpCode(201)
   async create(
@@ -45,9 +38,6 @@ export class ProductsController {
     return product;
   }
 
-  /**
-   * Controller: Apenas recebe, valida e delega
-   */
   @Get()
   @HttpCode(200)
   async list(
@@ -57,18 +47,12 @@ export class ProductsController {
     return this.productsService.list(paginationDto);
   }
 
-  /**
-   * Controller: Apenas recebe e delega
-   */
   @Get(':id')
   @HttpCode(200)
   async findById(@Param('id') id: string) {
     return this.productsService.findById(id);
   }
 
-  /**
-   * Controller: Apenas recebe, valida e delega
-   */
   @Put(':id')
   @HttpCode(200)
   async update(
@@ -81,9 +65,6 @@ export class ProductsController {
     return product;
   }
 
-  /**
-   * Controller: Apenas recebe e delega
-   */
   @Delete(':id')
   @HttpCode(204)
   async delete(@CurrentUser() user: UserPayload, @Param('id') id: string) {

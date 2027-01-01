@@ -2,7 +2,6 @@ import { Injectable, NotFoundException, BadRequestException } from '@nestjs/comm
 import { ForbiddenAccessException } from '@common/exceptions/forbidden.exception';
 import { ProductsRepository, CreateProductData } from './repositories/products.repository';
 import { ProductResponseDto } from './dtos/product-response.dto';
-// import { CategoriesRepository } from '@features/categories/repositories';
 
 interface CreateProductRequest {
   name: string;
@@ -44,19 +43,8 @@ interface ListProductsResponse {
 
 @Injectable()
 export class ProductsService {
-  constructor(
-    private productsRepository: ProductsRepository,
-    // private categoriesRepository: CategoriesRepository,
-  ) {}
+  constructor(private productsRepository: ProductsRepository) {}
 
-  /**
-   * Lógica de negócio: Criar produto
-   *
-   * Validações de negócio:
-   * - Preço deve ser positivo
-   * - Estoque não pode ser negativo
-   * - Categoria deve existir
-   */
   async create(createProductRequest: CreateProductRequest): Promise<CreateProductResponse> {
     const { name, description, price, stock, imageUrl, createdById } = createProductRequest;
     if (price <= 0) {
@@ -99,16 +87,6 @@ export class ProductsService {
     if (updateProductRequest.stock !== undefined && updateProductRequest.stock < 0) {
       throw new BadRequestException('Estoque não pode ser negativo');
     }
-
-    // Validar categoria se for alterada
-    // if (updateProductRequest.categoryId) {
-    //   const categoryExists = await this.categoriesRepository.exists(
-    //     updateProductRequest.categoryId
-    //   );
-    //   if (!categoryExists) {
-    //     throw new NotFoundException('Categoria não encontrada');
-    //   }
-    // }
 
     const updatedProduct = await this.productsRepository.update(productId, updateProductRequest);
 

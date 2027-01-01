@@ -1,9 +1,5 @@
 import { NotFoundException } from '@nestjs/common';
 
-/**
- * Exceção para quando um recurso não é encontrado
- * Status HTTP: 404 Not Found
- */
 export class ResourceNotFoundException extends NotFoundException {
   constructor(resource: string, identifier?: string) {
     const message = identifier
