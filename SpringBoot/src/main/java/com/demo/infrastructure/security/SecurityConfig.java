@@ -51,6 +51,7 @@ public class SecurityConfig {
             PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/auth/**"),
             PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/products"),
             PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/products/*"),
+            PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/products/*/image"),
             PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "/webhooks/mercadopago"),
             PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/payments/success"),
             PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/payments/failure"),

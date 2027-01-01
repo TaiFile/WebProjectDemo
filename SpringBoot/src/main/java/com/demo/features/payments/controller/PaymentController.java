@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.HtmlUtils;
+import com.demo.features.payments.dto.CheckoutRequest;
 import com.demo.features.payments.dto.CreatePreferenceRequest;
 import com.demo.features.payments.dto.PaymentResponse;
 import com.demo.features.payments.dto.PreferenceResponse;
@@ -30,6 +31,16 @@ import lombok.RequiredArgsConstructor;
 public class PaymentController {
 
     private final PaymentService paymentService;
+
+    @PostMapping("/checkout")
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<PreferenceResponse> checkout(
+            Authentication auth,
+            @Valid @RequestBody CheckoutRequest request
+    ) {
+        PreferenceResponse response = paymentService.checkout(auth.getName(), request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
 
     @PostMapping("/create-preference")
     @SecurityRequirement(name = "bearerAuth")

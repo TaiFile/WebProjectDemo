@@ -113,11 +113,14 @@ java -jar target/*.jar
 ### Products
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| GET | `/api/products` | Listar produtos |
+| GET | `/api/products` | Listar produtos (`page`, `limit`, `search`, `minPrice`, `maxPrice`, `sort`: `RECENT`, `PRICE_ASC` ou `PRICE_DESC`) |
 | GET | `/api/products/:id` | Obter produto |
 | POST | `/api/products` | Criar produto 🔒 |
 | PATCH | `/api/products/:id` | Atualizar produto 🔒 |
 | DELETE | `/api/products/:id` | Deletar produto 🔒 |
+| GET | `/api/products/:id/image` | Foto do produto |
+| PUT | `/api/products/:id/image` | Enviar a foto, em JPEG, PNG ou WebP 🔒 |
+| GET | `/api/users/me/products` | Listar os próprios produtos 🔒 |
 
 ### Addresses
 | Método | Endpoint | Descrição |
@@ -131,6 +134,7 @@ java -jar target/*.jar
 ### Payments
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
+| POST | `/api/payments/checkout` | Comprar um produto pelo preço do banco 🔒 |
 | POST | `/api/payments/create-preference` | Criar preferência 🔒 |
 | GET | `/api/payments/user/history` | Histórico 🔒 |
 | GET | `/api/payments/:id` | Obter pagamento 🔒 |

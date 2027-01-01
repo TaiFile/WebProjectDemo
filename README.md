@@ -105,6 +105,10 @@ npm run start:dev
 
 > **Acesso**: http://localhost:3000
 
+### Frontend
+
+Loja em React que usa a API do Spring Boot. Veja [como rodar](./Frontend/README.md).
+
 ### Spring Boot
 
 ```bash

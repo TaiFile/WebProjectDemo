@@ -19,8 +19,9 @@ Este documento descreve o código em 29/12/2026. Se divergir do código, vale o 
 ## Regras de negócio
 
 - **Cadastro e login**: o usuário se cadastra e recebe por email um token de confirmação que vale 24 horas. Sem confirmar, não faz login.
-- **Produtos**: qualquer usuário autenticado cria. Só quem criou altera ou apaga. Preço maior que zero e estoque não negativo.
+- **Produtos**: qualquer usuário autenticado cria. Só quem criou altera ou apaga. Preço maior que zero e estoque não negativo. A foto enviada é pública.
 - **Endereços**: cada usuário vê só os seus, e um pode ser o padrão. As coordenadas vêm do Google Maps.
+- **Compra de um produto** (só no Spring Boot): o preço vem do banco, a quantidade não passa do estoque e ninguém compra o próprio produto. O estoque é conferido, mas não reservado nem baixado.
 - **Pagamentos**: criar a preferência grava um pagamento `PENDING`. O status muda pelo webhook, que consulta o pagamento no MercadoPago antes de atualizar. As páginas de retorno (`/payments/success` e similares) só exibem uma mensagem.
 - **Arquivos**: até 10 MB, em disco local ou S3. Só quem enviou acessa.
 
@@ -44,4 +45,4 @@ Estão aqui para ninguém presumir que são iguais. Os motivos não foram regist
 | Primeiro endereço | vira o padrão sozinho | só se o cliente pedir |
 | Calcular distância | `POST /addresses/distance` | `POST /addresses/calculate-distance` |
 | Só no NestJS | geocode, reverse-geocode, autocomplete, nearby, from-place, set-default e `GET /files/:id/url` | |
-| Só no Spring Boot | | `GET /users/{id}` e `DELETE /users/me` |
+| Só no Spring Boot | | `GET /users/{id}`, `DELETE /users/me`, `GET /users/me/products`, foto em `/products/{id}/image`, `POST /payments/checkout`, filtro por preço e ordenação de produtos |
