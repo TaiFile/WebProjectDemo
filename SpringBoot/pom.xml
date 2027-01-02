@@ -20,8 +20,8 @@
     <properties>
         <java.version>21</java.version>
         <jjwt.version>0.12.5</jjwt.version>
-        <mapstruct.version>1.6.3</mapstruct.version>
-        <springdoc.version>3.3.0</springdoc.version>
+        <mapstruct.version>1.7.0</mapstruct.version>
+        <springdoc.version>3.3.1</springdoc.version>
         <mercadopago.version>3.7.0</mercadopago.version>
         <google-maps.version>2.2.0</google-maps.version>
     </properties>
@@ -115,7 +115,7 @@
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>s3</artifactId>
-            <version>2.61.6</version>
+            <version>2.61.9</version>
         </dependency>
 
         <!-- DevTools -->
